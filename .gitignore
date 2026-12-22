@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+# Paquetes .zip: son copias empaquetadas de carpetas que ya estan versionadas
+*.zip
+# Binarios compilados (se regeneran con 01a/01b)
+bin/
+# Entorno virtual de Python (se recrea con: python3 -m venv .venv && .venv/bin/pip install -r analisis/requirements.txt)
+.venv/
+# Dependencias del generador de diapositivas (npm install en sustentacion/generador)
+sustentacion/generador/node_modules/
+# Archivos de bloqueo de Office
+~$*
+# Generado por scripts/omp/00_preparar_fedora.sh (depende de la maquina)
+scripts/omp/lugares.txt

@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>.g { display:grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; } .t { display:flex; gap:14px; }
+ .t b { display:block; font-size: 19px; margin-bottom: 3px; } .t span.m { color:#52514E; font-size:16.5px; }</style></head><body><div class="g">
+<div class="tarjeta t"><span class="num" style="background:#8A8983">1</span><div><b>Procesadores distintos</b><span class="m">Clúster AMD Ryzen, portátil Intel: se comparan speedups y eficiencias, no tiempos absolutos.</span></div></div>
+<div class="tarjeta t"><span class="num" style="background:#8A8983">2</span><div><b>Solo hasta 5 hilos</b><span class="m">El portátil tiene 6 núcleos rápidos; núcleos E e hyperthreading se excluyeron a propósito.</span></div></div>
+<div class="tarjeta t"><span class="num" style="background:#8A8983">3</span><div><b>Frecuencia base fija</b><span class="m">2,3 GHz sin turbo; 99,8 % de las lecturas en cómputo ≥ 2274 MHz, mínimos aislados de 2082 MHz.</span></div></div>
+<div class="tarjeta t"><span class="num" style="background:#8A8983">4</span><div><b>n fijo (escalabilidad fuerte)</b><span class="m">No se midió qué pasa si el problema crece junto con los hilos (escalabilidad débil).</span></div></div>
+<div class="tarjeta t"><span class="num" style="background:#8A8983">5</span><div><b>Techo del hardware de otra sesión</b><span class="m">El 4,96 es del 19-sep; no se volvió a medir el 12-oct.</span></div></div>
+<div class="tarjeta t"><span class="num" style="background:#8A8983">6</span><div><b>OpenMP 5.2 frente a la 6.0</b><span class="m">GCC 16 implementa la 5.2; solo se usan directivas que existen igual en las dos.</span></div></div>
+</div></body></html>

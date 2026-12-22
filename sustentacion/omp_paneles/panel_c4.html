@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .tesis { font-family: Cambria, Georgia, serif; font-size: 27px; line-height: 1.25; margin-bottom: 20px; }
+ .g { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+ .col h4 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #8A8983; margin-bottom: 10px; }
+ .dato { display: flex; align-items: baseline; gap: 12px; margin-bottom: 11px; font-size: 17px; }
+ .dato b { font-family: Cambria, Georgia, serif; font-size: 26px; min-width: 128px; white-space: nowrap; }
+ .fund p { font-size: 17px; margin-bottom: 10px; }
+ .fuente { color: #8A8983; font-size: 14.5px; margin-top: 8px; }
+</style></head><body>
+<div class="tesis">El costo de la cíclica es del algoritmo, no de la tecnología: bloques es la mejor elección en las dos.</div>
+<div class="g">
+ <div class="col"><h4>Lo que muestran los datos</h4><div class="dato"><b class="naranja">1,90×</b><span>cíclica / bloques en OpenMP, igual en P = 1 a 5</span></div><div class="dato"><b class="naranja">1,94×</b><span>cíclica / bloques en MPI</span></div><div class="dato"><b class="azul">2n · n + P</b><span>evaluaciones de f: cíclica · bloques</span></div></div>
+ <div class="col tarjeta fund"><h4>Fundamento</h4><p><b>La cíclica calcula cada trapecio completo</b>, con sus dos lados, porque su vecino pertenece a otro hilo. Bloques reutiliza el punto que comparten dos vecinos del mismo tramo.</p><p>Por eso la diferencia aparece <b>incluso con un solo hilo</b> y no cambia con P: el escalado de las dos es el mismo; lo que cambia es el trabajo total.</p><p>La razón no llega a 2 porque el control del bucle (contar, comparar, acumular) se paga una vez por vuelta en las dos.</p><div class="fuente">src/omp/trap_pacheco_omp.cpp (función Trap) y trap_ciclica_omp.cpp (f(xi) + f(xi1)). Quinn, cap. 5; Pacheco, §3.3.2 y §5.2.</div></div>
+</div></body></html>

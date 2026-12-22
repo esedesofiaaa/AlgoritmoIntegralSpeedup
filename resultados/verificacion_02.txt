@@ -1,0 +1,85 @@
+======================================================================
+  VERIFICACION PREVIA - 2026-09-25T20:38:04+00:00
+  n = 2100000000        tolerancia de error relativo = 1e-10
+======================================================================
+
+======================================================================
+  CHEQUEO 0 - Entorno
+======================================================================
+  [OK]    existe bin/trap_pacheco
+  [OK]    existe bin/trap_ciclica
+  [OK]    existe bin/trap_pacheco_debug
+  [OK]    existe bin/trap_ciclica_debug
+  [OK]    hostfile legible
+  [OK]    mpirun en el PATH
+  [OK]    el proyecto esta bajo /home (compartido por NFS)
+          nodos en el hostfile: 10.11.12.1 10.11.12.2 10.11.12.3 10.11.12.4 10.11.12.5 
+
+======================================================================
+  CHEQUEO 1 - El reparto cubre todos los trapecios, sin huecos ni repetidos
+======================================================================
+  Se usa n=12 y P=3 para poder verlo a simple vista.
+
+    [pacheco] rank 0: trapecios 0..3  (local_n=4, local_a=0.000000, local_b=3333.333333)
+    [pacheco] rank 1: trapecios 4..7  (local_n=4, local_a=3333.333333, local_b=6666.666667)
+    [pacheco] rank 2: trapecios 8..11  (local_n=4, local_a=6666.666667, local_b=10000.000000)
+  [OK]    pacheco: cobertura COMPLETA, union exacta = {0..11}
+
+    [ciclica] rank 0: trapecios 0 3 6 9   (4 en total)
+    [ciclica] rank 2: trapecios 2 5 8 11   (4 en total)
+    [ciclica] rank 1: trapecios 1 4 7 10   (4 en total)
+  [OK]    ciclica: cobertura COMPLETA, union exacta = {0..11}
+
+
+======================================================================
+  CHEQUEO 2 - El area es correcta en las 10 configuraciones
+======================================================================
+  Corriendo con n=2100000000. Esto tarda unos 3 minutos.
+
+  propuesta  P  area                     error_rel    estado
+  --------------------------------------------------------------------------
+  pacheco    1  24998545.06139354        2.060652e-12 OK
+  pacheco    2  24998545.061420735       9.728044e-13 OK
+  pacheco    3  24998545.061436877       3.270995e-13 OK
+  pacheco    4  24998545.061447047       7.972585e-14 OK
+  pacheco    5  24998545.061450578       2.209971e-13 OK
+  ciclica    1  24998545.06141641        1.145817e-12 OK
+  ciclica    2  24998545.061432891       4.865512e-13 OK
+  ciclica    3  24998545.061437294       3.104093e-13 OK
+  ciclica    4  24998545.061437882       2.868640e-13 OK
+  ciclica    5  24998545.06145088        2.330677e-13 OK
+
+  [OK]    las 10 areas coinciden entre si (dispersion relativa 2.294e-12)
+          P=1 y P=5 dan el mismo resultado: la paralelizacion no rompio la matematica
+
+======================================================================
+  CHEQUEO 3 - Los procesos van de verdad a maquinas distintas
+======================================================================
+  Se comprueba el PROCESO en cada nodo, no /proc/loadavg: la carga media
+  de un minuto no alcanza a subir en los pocos segundos que dura la corrida.
+  Se usa la propuesta ciclica, que es la mas lenta, para tener margen.
+
+    10.11.12.1     1 proceso(s) trap_ciclica  <- trabajando
+    10.11.12.2     1 proceso(s) trap_ciclica  <- trabajando
+    10.11.12.3     1 proceso(s) trap_ciclica  <- trabajando
+    10.11.12.4     1 proceso(s) trap_ciclica  <- trabajando
+    10.11.12.5     1 proceso(s) trap_ciclica  <- trabajando
+
+  [OK]    los 5 nodos estan trabajando: --map-by node --bind-to core reparte correctamente
+
+======================================================================
+  CHEQUEO 4 - Los dos relojes internos concuerdan
+======================================================================
+  gettimeofday (marcas M2/M3) contra MPI_Wtime, en la misma corrida.
+
+    pacheco   t_computo=5.306835     t_mpiwtime=5.306836     |dif|=0.000001 s
+  [OK]    pacheco: los relojes concuerdan
+    ciclica   t_computo=10.156906    t_mpiwtime=10.156908    |dif|=0.000002 s
+  [OK]    ciclica: los relojes concuerdan
+
+======================================================================
+  RESULTADO
+======================================================================
+  TODOS LOS CHEQUEOS PASARON.
+
+  Siguiente paso:   bash scripts/03_calibrar.sh 2100000000

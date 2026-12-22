@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .tesis { font-family: Cambria, Georgia, serif; font-size: 27px; line-height: 1.25; margin-bottom: 20px; }
+ .g { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+ .col h4 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #8A8983; margin-bottom: 10px; }
+ .dato { display: flex; align-items: baseline; gap: 12px; margin-bottom: 11px; font-size: 17px; }
+ .dato b { font-family: Cambria, Georgia, serif; font-size: 26px; min-width: 128px; white-space: nowrap; }
+ .fund p { font-size: 17px; margin-bottom: 10px; }
+ .fuente { color: #8A8983; font-size: 14.5px; margin-top: 8px; }
+</style></head><body>
+<div class="tesis">El arranque decide el speedup total: crear hilos es ~100 veces más barato que lanzar procesos.</div>
+<div class="g">
+ <div class="col"><h4>Lo que muestran los datos</h4><div class="dato"><b class="azul">6 ms</b><span>arranque por corrida en OpenMP</span></div><div class="dato"><b class="naranja">0,57 s</b><span>arranque por corrida en MPI</span></div><div class="dato"><b class="azul">0,046 s</b><span>parte serial de Amdahl, OpenMP (bloques)</span></div><div class="dato"><b class="naranja">0,529 s</b><span>parte serial de Amdahl, MPI (bloques)</span></div><div class="dato"><b class="azul">4,97 · 4,62</b><span>speedup total de bloques: OpenMP · MPI</span></div></div>
+ <div class="col tarjeta fund"><h4>Fundamento</h4><p><b>En MPI</b>, <code>mpirun</code> lanza un proceso por SSH en cada máquina y cada uno inicializa MPI. <b>En OpenMP</b>, el runtime crea hilos dentro del mismo proceso, que ya comparten la memoria: no hay que lanzar programas ni mover datos.</p><p><b>Amdahl:</b> esa parte no se reparte entre P. Cuanto más corta la tarea, más pesa: con 5 nodos, el arranque de MPI era el 9,9 % del tiempo total; con 5 hilos, el 0,1 %.</p><div class="fuente">OpenMP API 6.0, §1.2 (hilos de un mismo programa) y §1.3 (memoria compartida). Medido: columna t_admin.</div></div>
+</div></body></html>

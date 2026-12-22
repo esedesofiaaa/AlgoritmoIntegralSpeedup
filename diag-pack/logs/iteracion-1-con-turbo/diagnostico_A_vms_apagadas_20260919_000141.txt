@@ -1,0 +1,363 @@
+======================================================================
+  DIAGNOSTICO DEL HOST - Laboratorio Integral MPI
+  Fecha: 2026-09-19T00:01:41-05:00
+  Archivo de salida: diagnostico_host_20260919_000141.txt
+======================================================================
+
+----------------------------------------------------------------------
+  1. IDENTIDAD DEL SISTEMA
+----------------------------------------------------------------------
+Kernel  : 7.2.5-200.fc44.x86_64
+Distro  : Fedora Linux 44 (Workstation Edition)
+CPU     : 12th Gen Intel(R) Core(TM) i7-12650H
+Cargador de bateria conectado:
+   /sys/class/power_supply/ACAD/online = 1  (1=enchufado, 0=bateria)
+   /sys/class/power_supply/ucsi-source-psy-USBC000:001/online = 0  (1=enchufado, 0=bateria)
+   /sys/class/power_supply/ucsi-source-psy-USBC000:002/online = 0  (1=enchufado, 0=bateria)
+
+----------------------------------------------------------------------
+  2. TOPOLOGIA (deteccion de nucleos P y E)
+----------------------------------------------------------------------
+CPU CORE SOCKET    MAXMHZ   MINMHZ
+  0    0      0 4600.0000 400.0000
+  1    0      0 4600.0000 400.0000
+  2    1      0 4600.0000 400.0000
+  3    1      0 4600.0000 400.0000
+  4    2      0 4700.0000 400.0000
+  5    2      0 4700.0000 400.0000
+  6    3      0 4700.0000 400.0000
+  7    3      0 4700.0000 400.0000
+  8    4      0 4600.0000 400.0000
+  9    4      0 4600.0000 400.0000
+ 10    5      0 4600.0000 400.0000
+ 11    5      0 4600.0000 400.0000
+ 12    6      0 3500.0000 400.0000
+ 13    7      0 3500.0000 400.0000
+ 14    8      0 3500.0000 400.0000
+ 15    9      0 3500.0000 400.0000
+
+Resumen:
+CPU(s):                                  16
+Model name:                              12th Gen Intel(R) Core(TM) i7-12650H
+Thread(s) per core:                      2
+Core(s) per socket:                      10
+Socket(s):                               1
+CPU(s) scaling MHz:                      36%
+CPU max MHz:                             4700.0000
+CPU min MHz:                             400.0000
+
+>>> CPUs logicas elegidas para la prueba de carga: 4,6,0,2,8
+    (una por nucleo fisico, priorizando los de mayor frecuencia maxima = P-cores)
+
+----------------------------------------------------------------------
+  3. ESTADO DEL ESCALADO DE FRECUENCIA
+----------------------------------------------------------------------
+Driver de frecuencia:
+intel_pstate
+Gobernador actual:
+powersave
+Gobernadores disponibles:
+performance powersave
+
+intel_pstate/no_turbo = 0   ->  TURBO ACTIVO
+intel_pstate/max_perf_pct = 100
+
+Perfil de plataforma (platform_profile):
+performance
+   opciones: quiet balanced performance
+
+----------------------------------------------------------------------
+  4. LIMITES DE POTENCIA (RAPL)
+----------------------------------------------------------------------
+Zona: package-0
+   long_term    limite =   90.0 W   ventana (tau) = 55967744 us
+   short_term   limite =  115.0 W   ventana (tau) = 2440 us
+   peak_power   limite =  215.0 W   ventana (tau) = n/d us
+
+   PL1 = potencia sostenida (la que manda tras el tau)
+   PL2 = potencia de rafaga (los primeros 'tau' segundos)
+
+----------------------------------------------------------------------
+  5. SENSORES DE TEMPERATURA DISPONIBLES
+----------------------------------------------------------------------
+lm_sensors: SI
+ucsi_source_psy_USBC000:002-isa-0000
+Adapter: ISA adapter
+in0:           0.00 V  (min =  +0.00 V, max =  +0.00 V)
+curr1:         0.00 A  (max =  +0.00 A)
+
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0:  +50.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 0:        +46.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 4:        +45.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 8:        +48.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 12:       +43.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 16:       +44.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 20:       +44.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 28:       +48.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 29:       +48.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 30:       +48.0°C  (high = +100.0°C, crit = +100.0°C)
+Core 31:       +48.0°C  (high = +100.0°C, crit = +100.0°C)
+
+nvme-pci-0300
+Adapter: PCI adapter
+Composite:    +38.9°C  (low  =  -0.1°C, high = +82.8°C)
+                       (crit = +84.8°C)
+Sensor 1:     +38.9°C  (low  = -273.1°C, high = +65261.8°C)
+
+BAT1-acpi-0
+Adapter: ACPI interface
+in0:          16.15 V  
+curr1:         0.00 A  
+
+
+Zonas termicas en /sys:
+   /sys/class/thermal/thermal_zone0 tipo=acpitz               temp=50.0 C
+   /sys/class/thermal/thermal_zone1 tipo=INT3400 Thermal      temp=20.0 C
+   /sys/class/thermal/thermal_zone2 tipo=TCPU                 temp=54.0 C
+   /sys/class/thermal/thermal_zone3 tipo=SEN2                 temp=48.0 C
+   /sys/class/thermal/thermal_zone4 tipo=TCPU_PCI             temp=54.0 C
+   /sys/class/thermal/thermal_zone5 tipo=SEN3                 temp=0.1 C
+   /sys/class/thermal/thermal_zone6 tipo=x86_pkg_temp         temp=54.0 C
+   /sys/class/thermal/thermal_zone7 tipo=iwlwifi_1            temp=46.0 C
+
+----------------------------------------------------------------------
+  6. COMPILANDO LA CARGA DE PRUEBA
+----------------------------------------------------------------------
+OK - carga compilada
+
+----------------------------------------------------------------------
+  7. LINEA BASE EN REPOSO (15s) - no toques el equipo
+----------------------------------------------------------------------
+REPOSO   t=  1s  MHz=400     Temp=55.0   C  Potencia=4.9    W
+REPOSO   t=  2s  MHz=1216    Temp=54.0   C  Potencia=4.1    W
+REPOSO   t=  3s  MHz=405     Temp=54.0   C  Potencia=4.3    W
+REPOSO   t=  4s  MHz=492     Temp=55.0   C  Potencia=4.2    W
+REPOSO   t=  5s  MHz=400     Temp=55.0   C  Potencia=4.2    W
+REPOSO   t=  6s  MHz=445     Temp=59.0   C  Potencia=4.6    W
+REPOSO   t=  7s  MHz=577     Temp=56.0   C  Potencia=4.5    W
+REPOSO   t=  8s  MHz=400     Temp=54.0   C  Potencia=4.0    W
+REPOSO   t=  9s  MHz=410     Temp=56.0   C  Potencia=3.9    W
+REPOSO   t= 10s  MHz=420     Temp=56.0   C  Potencia=3.8    W
+REPOSO   t= 11s  MHz=473     Temp=54.0   C  Potencia=3.9    W
+REPOSO   t= 12s  MHz=468     Temp=55.0   C  Potencia=5.0    W
+REPOSO   t= 13s  MHz=400     Temp=56.0   C  Potencia=4.2    W
+REPOSO   t= 14s  MHz=400     Temp=55.0   C  Potencia=4.2    W
+REPOSO   t= 15s  MHz=400     Temp=54.0   C  Potencia=3.8    W
+
+----------------------------------------------------------------------
+  8. CARGA SOSTENIDA (150s, 5 hilos en CPUs 4,6,0,2,8)
+----------------------------------------------------------------------
+Esta es la parte importante. Observa si la columna MHz cae con el tiempo.
+
+CARGA    t=  1s  MHz=3780    Temp=95.0   C  Potencia=51.7   W
+CARGA    t=  2s  MHz=4000    Temp=96.0   C  Potencia=51.3   W
+CARGA    t=  3s  MHz=4000    Temp=97.0   C  Potencia=50.0   W
+CARGA    t=  4s  MHz=3900    Temp=96.0   C  Potencia=49.7   W
+CARGA    t=  5s  MHz=3899    Temp=97.0   C  Potencia=49.1   W
+CARGA    t=  6s  MHz=3799    Temp=96.0   C  Potencia=48.7   W
+CARGA    t=  7s  MHz=3899    Temp=96.0   C  Potencia=47.9   W
+CARGA    t=  8s  MHz=3999    Temp=96.0   C  Potencia=47.9   W
+CARGA    t=  9s  MHz=3979    Temp=96.0   C  Potencia=47.6   W
+CARGA    t= 10s  MHz=3987    Temp=96.0   C  Potencia=46.7   W
+CARGA    t= 11s  MHz=3899    Temp=96.0   C  Potencia=46.4   W
+CARGA    t= 12s  MHz=3799    Temp=96.0   C  Potencia=46.3   W
+CARGA    t= 13s  MHz=3800    Temp=96.0   C  Potencia=46.2   W
+CARGA    t= 14s  MHz=3699    Temp=95.0   C  Potencia=45.4   W
+CARGA    t= 15s  MHz=3817    Temp=96.0   C  Potencia=45.2   W
+CARGA    t= 16s  MHz=3863    Temp=96.0   C  Potencia=45.2   W
+CARGA    t= 17s  MHz=3583    Temp=95.0   C  Potencia=44.8   W
+CARGA    t= 18s  MHz=3799    Temp=96.0   C  Potencia=44.7   W
+CARGA    t= 19s  MHz=3800    Temp=96.0   C  Potencia=44.0   W
+CARGA    t= 20s  MHz=3800    Temp=96.0   C  Potencia=44.0   W
+CARGA    t= 21s  MHz=3734    Temp=96.0   C  Potencia=43.9   W
+CARGA    t= 22s  MHz=3740    Temp=96.0   C  Potencia=43.9   W
+CARGA    t= 23s  MHz=3699    Temp=96.0   C  Potencia=43.3   W
+CARGA    t= 24s  MHz=3799    Temp=96.0   C  Potencia=43.1   W
+CARGA    t= 25s  MHz=3713    Temp=96.0   C  Potencia=42.9   W
+CARGA    t= 26s  MHz=3720    Temp=96.0   C  Potencia=42.6   W
+CARGA    t= 27s  MHz=3698    Temp=96.0   C  Potencia=42.5   W
+CARGA    t= 28s  MHz=3699    Temp=97.0   C  Potencia=42.1   W
+CARGA    t= 29s  MHz=3700    Temp=97.0   C  Potencia=42.0   W
+CARGA    t= 30s  MHz=3623    Temp=95.0   C  Potencia=42.5   W
+CARGA    t= 31s  MHz=3699    Temp=96.0   C  Potencia=42.1   W
+CARGA    t= 32s  MHz=3599    Temp=96.0   C  Potencia=41.6   W
+CARGA    t= 33s  MHz=3660    Temp=96.0   C  Potencia=41.3   W
+CARGA    t= 34s  MHz=3699    Temp=96.0   C  Potencia=41.1   W
+CARGA    t= 35s  MHz=3577    Temp=95.0   C  Potencia=41.3   W
+CARGA    t= 36s  MHz=3691    Temp=96.0   C  Potencia=40.9   W
+CARGA    t= 37s  MHz=3700    Temp=96.0   C  Potencia=40.9   W
+CARGA    t= 38s  MHz=3699    Temp=96.0   C  Potencia=41.0   W
+CARGA    t= 39s  MHz=3599    Temp=96.0   C  Potencia=40.7   W
+CARGA    t= 40s  MHz=3699    Temp=95.0   C  Potencia=40.7   W
+CARGA    t= 41s  MHz=3647    Temp=96.0   C  Potencia=40.4   W
+CARGA    t= 42s  MHz=3699    Temp=96.0   C  Potencia=40.8   W
+CARGA    t= 43s  MHz=3623    Temp=96.0   C  Potencia=40.3   W
+CARGA    t= 44s  MHz=3639    Temp=96.0   C  Potencia=40.1   W
+CARGA    t= 45s  MHz=3700    Temp=96.0   C  Potencia=40.1   W
+CARGA    t= 46s  MHz=3528    Temp=95.0   C  Potencia=40.1   W
+CARGA    t= 47s  MHz=3643    Temp=96.0   C  Potencia=40.4   W
+CARGA    t= 48s  MHz=3655    Temp=96.0   C  Potencia=40.3   W
+CARGA    t= 49s  MHz=3599    Temp=96.0   C  Potencia=40.2   W
+CARGA    t= 50s  MHz=3699    Temp=97.0   C  Potencia=40.2   W
+CARGA    t= 51s  MHz=3499    Temp=95.0   C  Potencia=40.1   W
+CARGA    t= 52s  MHz=3600    Temp=96.0   C  Potencia=39.8   W
+CARGA    t= 53s  MHz=3629    Temp=96.0   C  Potencia=40.2   W
+CARGA    t= 54s  MHz=3699    Temp=96.0   C  Potencia=40.2   W
+CARGA    t= 55s  MHz=3557    Temp=95.0   C  Potencia=40.1   W
+CARGA    t= 56s  MHz=3699    Temp=96.0   C  Potencia=39.8   W
+CARGA    t= 57s  MHz=3603    Temp=96.0   C  Potencia=40.0   W
+CARGA    t= 58s  MHz=3592    Temp=96.0   C  Potencia=39.9   W
+CARGA    t= 59s  MHz=3602    Temp=95.0   C  Potencia=40.0   W
+CARGA    t= 60s  MHz=3499    Temp=95.0   C  Potencia=40.3   W
+CARGA    t= 61s  MHz=3608    Temp=97.0   C  Potencia=40.2   W
+CARGA    t= 62s  MHz=3587    Temp=95.0   C  Potencia=40.5   W
+CARGA    t= 63s  MHz=3700    Temp=96.0   C  Potencia=40.1   W
+CARGA    t= 64s  MHz=3620    Temp=96.0   C  Potencia=40.0   W
+CARGA    t= 65s  MHz=3699    Temp=97.0   C  Potencia=40.3   W
+CARGA    t= 66s  MHz=3528    Temp=96.0   C  Potencia=40.4   W
+CARGA    t= 67s  MHz=3679    Temp=95.0   C  Potencia=40.3   W
+CARGA    t= 68s  MHz=3604    Temp=96.0   C  Potencia=40.6   W
+CARGA    t= 69s  MHz=3600    Temp=96.0   C  Potencia=40.6   W
+CARGA    t= 70s  MHz=3481    Temp=95.0   C  Potencia=40.4   W
+CARGA    t= 71s  MHz=3665    Temp=96.0   C  Potencia=40.2   W
+CARGA    t= 72s  MHz=3699    Temp=96.0   C  Potencia=40.8   W
+CARGA    t= 73s  MHz=3483    Temp=95.0   C  Potencia=40.2   W
+CARGA    t= 74s  MHz=3717    Temp=96.0   C  Potencia=40.2   W
+CARGA    t= 75s  MHz=3635    Temp=96.0   C  Potencia=40.3   W
+CARGA    t= 76s  MHz=3612    Temp=95.0   C  Potencia=40.5   W
+CARGA    t= 77s  MHz=3435    Temp=95.0   C  Potencia=40.6   W
+CARGA    t= 78s  MHz=3613    Temp=96.0   C  Potencia=40.6   W
+CARGA    t= 79s  MHz=3699    Temp=95.0   C  Potencia=40.7   W
+CARGA    t= 80s  MHz=3633    Temp=96.0   C  Potencia=40.8   W
+CARGA    t= 81s  MHz=3671    Temp=96.0   C  Potencia=40.8   W
+CARGA    t= 82s  MHz=3699    Temp=95.0   C  Potencia=40.6   W
+CARGA    t= 83s  MHz=3699    Temp=96.0   C  Potencia=40.9   W
+CARGA    t= 84s  MHz=3527    Temp=95.0   C  Potencia=40.7   W
+CARGA    t= 85s  MHz=3699    Temp=96.0   C  Potencia=40.6   W
+CARGA    t= 86s  MHz=3699    Temp=96.0   C  Potencia=40.7   W
+CARGA    t= 87s  MHz=3587    Temp=95.0   C  Potencia=40.9   W
+CARGA    t= 88s  MHz=3699    Temp=96.0   C  Potencia=40.8   W
+CARGA    t= 89s  MHz=3699    Temp=96.0   C  Potencia=40.8   W
+CARGA    t= 90s  MHz=3699    Temp=96.0   C  Potencia=40.9   W
+CARGA    t= 91s  MHz=3486    Temp=95.0   C  Potencia=40.9   W
+CARGA    t= 92s  MHz=3699    Temp=96.0   C  Potencia=40.9   W
+CARGA    t= 93s  MHz=3699    Temp=96.0   C  Potencia=40.9   W
+CARGA    t= 94s  MHz=3699    Temp=97.0   C  Potencia=40.9   W
+CARGA    t= 95s  MHz=3699    Temp=96.0   C  Potencia=40.9   W
+CARGA    t= 96s  MHz=3699    Temp=97.0   C  Potencia=41.0   W
+CARGA    t= 97s  MHz=3699    Temp=96.0   C  Potencia=41.1   W
+CARGA    t= 98s  MHz=3668    Temp=96.0   C  Potencia=40.6   W
+CARGA    t= 99s  MHz=3638    Temp=96.0   C  Potencia=40.7   W
+CARGA    t=100s  MHz=3699    Temp=96.0   C  Potencia=40.7   W
+CARGA    t=101s  MHz=3483    Temp=95.0   C  Potencia=40.6   W
+CARGA    t=102s  MHz=3699    Temp=96.0   C  Potencia=40.8   W
+CARGA    t=103s  MHz=3747    Temp=96.0   C  Potencia=40.9   W
+CARGA    t=104s  MHz=3529    Temp=96.0   C  Potencia=41.0   W
+CARGA    t=105s  MHz=3700    Temp=96.0   C  Potencia=41.1   W
+CARGA    t=106s  MHz=3699    Temp=96.0   C  Potencia=41.2   W
+CARGA    t=107s  MHz=3699    Temp=96.0   C  Potencia=40.8   W
+CARGA    t=108s  MHz=3699    Temp=96.0   C  Potencia=40.9   W
+CARGA    t=109s  MHz=3699    Temp=96.0   C  Potencia=41.0   W
+CARGA    t=110s  MHz=3500    Temp=95.0   C  Potencia=40.8   W
+CARGA    t=111s  MHz=3700    Temp=96.0   C  Potencia=40.6   W
+CARGA    t=112s  MHz=3756    Temp=97.0   C  Potencia=40.6   W
+CARGA    t=113s  MHz=3713    Temp=96.0   C  Potencia=40.7   W
+CARGA    t=114s  MHz=3699    Temp=97.0   C  Potencia=40.9   W
+CARGA    t=115s  MHz=3699    Temp=96.0   C  Potencia=41.0   W
+CARGA    t=116s  MHz=3699    Temp=96.0   C  Potencia=41.0   W
+CARGA    t=117s  MHz=3699    Temp=96.0   C  Potencia=40.9   W
+CARGA    t=118s  MHz=3599    Temp=96.0   C  Potencia=41.0   W
+CARGA    t=119s  MHz=3700    Temp=96.0   C  Potencia=41.2   W
+CARGA    t=120s  MHz=3639    Temp=96.0   C  Potencia=41.1   W
+CARGA    t=121s  MHz=3700    Temp=96.0   C  Potencia=41.1   W
+CARGA    t=122s  MHz=3700    Temp=97.0   C  Potencia=40.8   W
+CARGA    t=123s  MHz=3699    Temp=96.0   C  Potencia=40.8   W
+CARGA    t=124s  MHz=3702    Temp=96.0   C  Potencia=40.9   W
+CARGA    t=125s  MHz=3690    Temp=96.0   C  Potencia=40.7   W
+
+----------------------------------------------------------------------
+  9. ENFRIAMIENTO (30s) - cuanto tarda en volver a reposo
+----------------------------------------------------------------------
+ENFRIA   t=  1s  MHz=1057    Temp=66.0   C  Potencia=7.9    W
+ENFRIA   t=  2s  MHz=400     Temp=64.0   C  Potencia=4.3    W
+ENFRIA   t=  3s  MHz=915     Temp=63.0   C  Potencia=3.8    W
+ENFRIA   t=  4s  MHz=399     Temp=63.0   C  Potencia=3.9    W
+ENFRIA   t=  5s  MHz=400     Temp=63.0   C  Potencia=4.3    W
+ENFRIA   t=  6s  MHz=415     Temp=62.0   C  Potencia=4.7    W
+ENFRIA   t=  7s  MHz=400     Temp=63.0   C  Potencia=3.9    W
+ENFRIA   t=  8s  MHz=399     Temp=61.0   C  Potencia=3.9    W
+ENFRIA   t=  9s  MHz=831     Temp=61.0   C  Potencia=3.9    W
+ENFRIA   t= 10s  MHz=400     Temp=60.0   C  Potencia=3.7    W
+ENFRIA   t= 11s  MHz=954     Temp=61.0   C  Potencia=4.3    W
+ENFRIA   t= 12s  MHz=1063    Temp=61.0   C  Potencia=3.7    W
+ENFRIA   t= 13s  MHz=868     Temp=58.0   C  Potencia=3.8    W
+ENFRIA   t= 14s  MHz=493     Temp=60.0   C  Potencia=4.0    W
+ENFRIA   t= 15s  MHz=400     Temp=60.0   C  Potencia=4.3    W
+ENFRIA   t= 16s  MHz=709     Temp=60.0   C  Potencia=3.8    W
+ENFRIA   t= 17s  MHz=414     Temp=58.0   C  Potencia=3.9    W
+ENFRIA   t= 18s  MHz=399     Temp=61.0   C  Potencia=4.9    W
+ENFRIA   t= 19s  MHz=399     Temp=58.0   C  Potencia=4.2    W
+ENFRIA   t= 20s  MHz=410     Temp=58.0   C  Potencia=4.3    W
+ENFRIA   t= 21s  MHz=443     Temp=58.0   C  Potencia=3.7    W
+ENFRIA   t= 22s  MHz=400     Temp=58.0   C  Potencia=3.6    W
+ENFRIA   t= 23s  MHz=399     Temp=58.0   C  Potencia=3.8    W
+ENFRIA   t= 24s  MHz=728     Temp=57.0   C  Potencia=4.7    W
+ENFRIA   t= 25s  MHz=454     Temp=58.0   C  Potencia=3.7    W
+ENFRIA   t= 26s  MHz=399     Temp=58.0   C  Potencia=3.9    W
+ENFRIA   t= 27s  MHz=400     Temp=57.0   C  Potencia=3.8    W
+ENFRIA   t= 28s  MHz=420     Temp=56.0   C  Potencia=4.4    W
+ENFRIA   t= 29s  MHz=400     Temp=57.0   C  Potencia=3.9    W
+ENFRIA   t= 30s  MHz=407     Temp=57.0   C  Potencia=3.8    W
+
+----------------------------------------------------------------------
+  10. VEREDICTO AUTOMATICO
+----------------------------------------------------------------------
+  Frecuencia  primeros 10 s :     3924 MHz
+  Frecuencia  ultimos  10 s :     3683 MHz
+  CAIDA DE FRECUENCIA       :      6.2 %
+
+  Temperatura primeros 10 s :     96.1 C
+  Temperatura ultimos  10 s :     96.1 C
+
+  Potencia    primeros 10 s :     49.1 W
+  Potencia    ultimos  10 s :     41.0 W
+
+  ------------------------------------------------------------------
+  >>> HAY THROTTLING (caida del 6.2%)
+      CAUSA PROBABLE: TEMPERATURA (>= 90 C).
+      -> Forzar el ventilador al maximo SI deberia ayudar.
+      -> Apagar el turbo tambien lo elimina.
+  ------------------------------------------------------------------
+
+----------------------------------------------------------------------
+  11. ESTADO DE LAS MAQUINAS VIRTUALES
+----------------------------------------------------------------------
+ Id   Name                               State
+---------------------------------------------------
+ -    centos-stream10                    shut off
+ -    debian-nextcloud                   shut off
+ -    debian-nfs-client                  shut off
+ -    debian-nfs-server                  shut off
+ -    grid-ctrl-01                       shut off
+ -    grid-node-01                       shut off
+ -    grid-node-02                       shut off
+ -    grid-node-03                       shut off
+ -    Kali                               shut off
+ -    Metasploitable2                    shut off
+ -    PelicanMaster                      shut off
+ -    PelicanNode1                       shut off
+ -    PelicanNode2                       shut off
+ -    PelicanNode3                       shut off
+ -    PelicanNode4                       shut off
+ -    ubuntuServer24.04_EntornoPruebas   shut off
+ -    win11                              shut off
+
+
+
+----------------------------------------------------------------------
+  FIN
+----------------------------------------------------------------------
+Resultados guardados en: /home/raul/Documents/ClaudeCode/pelican-backup/diagnostico_host_20260919_000141.txt
+Envia ese archivo completo.

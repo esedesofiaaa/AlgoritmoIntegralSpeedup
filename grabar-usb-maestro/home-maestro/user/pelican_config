@@ -1,0 +1,56 @@
+#!/bin/sh
+# =============================================================================
+#  pelican_config — Laboratorio MPI, nodo MAESTRO
+#
+#  Este archivo va en la RAIZ de /home/user dentro de la particion PELHOME.
+#  PelicanHPC lo lee en cada arranque y con el se levanta el cluster SIN
+#  ninguna pregunta.
+#
+#  Validado el 25-sep-2026 sobre PelicanHPC v6.1 (Debian 13, kernel 6.12.41).
+# =============================================================================
+
+# Red interna del cluster. El maestro toma siempre la .1
+PELICAN_NETWORK="10.11.12"
+
+# Numero maximo de nodos. Con 4 esclavos basta 5; un valor grande solo hace
+# que el escaneo con fping tarde mas.
+MAXNODES="5"
+
+# Interfaz conectada al switch del cluster.
+#   - Si el maestro tiene UNA sola tarjeta de red: eth0
+#   - Si tiene dos (una al switch y otra a internet): poner la del switch.
+#     Se puede indicar la MAC en vez del nombre, que es mas fiable:
+#     CLUSTER_NETWORK="aa:bb:cc:dd:ee:ff"
+CLUSTER_NETWORK="eth0"
+
+# Levantar el cluster automaticamente al arrancar, sin asistente.
+RUN_PELICAN_SETUP="YES"
+
+# Quitar todas las preguntas interactivas.
+NETBOOT_PROMPT="NO"
+DETECT_NODES_PROMPT="NO"
+MPI_WARNING_PROMPT="NO"
+FINAL_REPORT_PROMPT="NO"
+
+# No correr la prueba de flops al final (tarda y no aporta al laboratorio).
+FLOPS_TEST="NO"
+
+# Ganglia desactivado: su demonio gmond consumia una CPU entera por nodo.
+GANGLIA="NO"
+
+# Un proceso MPI por maquina, que es el diseno del experimento.
+NUM_SLOTS="1"
+
+# -----------------------------------------------------------------------------
+# OPCIONAL: IPs fijas por MAC. Sin esto, los esclavos reciben IP por orden de
+# arranque y los nombres pel2..pel5 pueden cambiar de maquina entre sesiones.
+# Con esto, cada PC es siempre el mismo nodo.
+#
+# Sustituye las MAC por las reales (se leen en la BIOS o con 'ip link' en el
+# propio nodo) y descomenta el bloque.
+#
+# NODE_INFO="aa:aa:aa:aa:aa:aai2 \
+#            bb:bb:bb:bb:bb:bbi3 \
+#            cc:cc:cc:cc:cc:cci4 \
+#            dd:dd:dd:dd:dd:ddi5"
+# -----------------------------------------------------------------------------

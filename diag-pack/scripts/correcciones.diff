@@ -1,0 +1,35 @@
+--- /tmp/claude-1000/-home-raul-Documents-ClaudeCode/f986d3e7-e2ea-43f0-b12a-0da13682c51b/scratchpad/diag-pack/scripts/00_diagnostico_host_original.sh	2026-09-19 00:30:27.014197956 -0500
++++ /tmp/claude-1000/-home-raul-Documents-ClaudeCode/f986d3e7-e2ea-43f0-b12a-0da13682c51b/scratchpad/diag-pack/scripts/00_diagnostico_host_corregido.sh	2026-09-19 00:30:27.012873273 -0500
+@@ -186,7 +186,7 @@
+     awk -v v="$max" 'BEGIN{printf "%.1f", v/1000}'
+ }
+ ENERGY_FILE="$RAPL/energy_uj"
+-leer_energia() { cat "$ENERGY_FILE" 2>/dev/null || echo 0; }
++leer_energia() { cat "$ENERGY_FILE" 2>/dev/null || echo "n/d"; }
+ 
+ muestrear() {  # $1=etiqueta  $2=duracion
+     local etiqueta="$1" dur="$2" i e0 e1 pw
+@@ -212,7 +212,7 @@
+     taskset -c "$c" "$TMP/carga" "$DUR_CARGA" >/dev/null 2>>"$TMP/carga.err" &
+ done
+ sleep 2
+-muestrear "CARGA" "$((DUR_CARGA-5))" | tee "$TMP/carga.log"
++muestrear "CARGA" "$((DUR_CARGA-25))" | tee "$TMP/carga.log"
+ wait 2>/dev/null
+ 
+ # ------------------------------------------------------- 9. ENFRIAMIENTO
+@@ -273,11 +273,11 @@
+ # ------------------------------------------------------------- 11. VMs
+ titulo "11. ESTADO DE LAS MAQUINAS VIRTUALES"
+ if command -v virsh >/dev/null 2>&1; then
+-    virsh list --all 2>/dev/null || echo "(virsh sin permisos; prueba con sudo)"
++    virsh -c qemu:///system list --all 2>/dev/null || echo "(virsh sin permisos; prueba con sudo)"
+     echo
+-    for vm in $(virsh list --name 2>/dev/null); do
++    for vm in $(virsh -c qemu:///system list --name 2>/dev/null); do
+         echo "--- $vm ---"
+-        virsh vcpuinfo "$vm" 2>/dev/null | grep -E 'VCPU|CPU:|CPU Affinity' || true
++        virsh -c qemu:///system vcpuinfo "$vm" 2>/dev/null | grep -E 'VCPU|CPU:|CPU Affinity' || true
+     done
+ else
+     echo "virsh no disponible en el PATH."

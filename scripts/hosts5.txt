@@ -1,0 +1,11 @@
+# Hostfile propio (NO el bhosts autogenerado por PelicanHPC, que pone el
+# maestro al final). El maestro va PRIMERO para que el rank 0 -que toma las
+# marcas de tiempo- caiga en la misma maquina que la shell.
+#
+# slots=1 obliga a un unico proceso por maquina.
+# Ajusta las IP a las de tu cluster.
+10.11.12.1   slots=1
+10.11.12.2   slots=1
+10.11.12.3   slots=1
+10.11.12.4   slots=1
+10.11.12.5   slots=1

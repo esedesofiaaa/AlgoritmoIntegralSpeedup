@@ -1,0 +1,5 @@
+propuesta,metrica,a_serial_s,b_paralelo_s,r2,fraccion_serial,S_infinito
+pacheco,t_computo,0.008635,26.143766,0.99999948,3.301898e-04,3028.56
+pacheco,t_total,0.528757,26.304924,0.99995018,1.970496e-02,50.75
+ciclica,t_computo,0.012044,50.760133,0.99999690,2.372134e-04,4215.61
+ciclica,t_total,0.613659,50.659767,0.99999670,1.196836e-02,83.55

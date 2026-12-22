@@ -1,0 +1,66 @@
+  RONDA DE CALENTAMIENTO (se marca es_calentamiento=1 y el analisis la filtra)
+    pacheco  P=1  total=26.336733 s  computo=26.331487 s  admin=0.005246 s  (calentamiento)
+    pacheco  P=2  total=13.211688 s  computo=13.205345 s  admin=0.006343 s  (calentamiento)
+    pacheco  P=3  total=8.819207 s  computo=8.813356 s  admin=0.005851 s  (calentamiento)
+    pacheco  P=4  total=6.672248 s  computo=6.665752 s  admin=0.006496 s  (calentamiento)
+    pacheco  P=5  total=5.394032 s  computo=5.388209 s  admin=0.005823 s  (calentamiento)
+    ciclica  P=1  total=49.972631 s  computo=49.966973 s  admin=0.005658 s  (calentamiento)
+    ciclica  P=2  total=25.106989 s  computo=25.100863 s  admin=0.006126 s  (calentamiento)
+    ciclica  P=3  total=16.775098 s  computo=16.768897 s  admin=0.006201 s  (calentamiento)
+    ciclica  P=4  total=12.961473 s  computo=12.955153 s  admin=0.006320 s  (calentamiento)
+    ciclica  P=5  total=10.065743 s  computo=10.059530 s  admin=0.006213 s  (calentamiento)
+  ---------------- RONDA 1 de 1 ----------------
+    pacheco  P=1  total=26.316204 s  computo=26.310775 s  admin=0.005429 s
+    pacheco  P=2  total=13.190737 s  computo=13.185209 s  admin=0.005528 s
+    pacheco  P=3  total=8.797098 s  computo=8.791337 s  admin=0.005761 s
+    pacheco  P=4  total=6.585194 s  computo=6.578631 s  admin=0.006563 s
+    pacheco  P=5  total=5.355885 s  computo=5.348527 s  admin=0.007358 s
+    ciclica  P=1  total=50.071923 s  computo=50.066342 s  admin=0.005581 s
+    ciclica  P=2  total=25.212095 s  computo=25.206049 s  admin=0.006046 s
+    ciclica  P=3  total=16.700467 s  computo=16.694020 s  admin=0.006447 s
+    ciclica  P=4  total=12.664702 s  computo=12.658347 s  admin=0.006355 s
+    ciclica  P=5  total=10.104510 s  computo=10.098520 s  admin=0.005990 s
+  ---------------- RONDA 2 de 2 ----------------
+    pacheco  P=1  total=26.259747 s  computo=26.254861 s  admin=0.004886 s
+    pacheco  P=2  total=13.134542 s  computo=13.128378 s  admin=0.006164 s
+    pacheco  P=3  total=8.749846 s  computo=8.743712 s  admin=0.006134 s
+    pacheco  P=4  total=6.583689 s  computo=6.577808 s  admin=0.005881 s
+    pacheco  P=5  total=5.287092 s  computo=5.280969 s  admin=0.006123 s
+    ciclica  P=1  total=50.198265 s  computo=50.192744 s  admin=0.005521 s
+    ciclica  P=2  total=25.081967 s  computo=25.076161 s  admin=0.005806 s
+    ciclica  P=3  total=16.789307 s  computo=16.781622 s  admin=0.007685 s
+    ciclica  P=4  total=12.587811 s  computo=12.582507 s  admin=0.005304 s
+    ciclica  P=5  total=10.156092 s  computo=10.149988 s  admin=0.006104 s
+  ---------------- RONDA 3 de 3 ----------------
+    pacheco  P=1  total=26.248609 s  computo=26.243115 s  admin=0.005494 s
+    pacheco  P=2  total=13.223853 s  computo=13.218262 s  admin=0.005591 s
+    pacheco  P=3  total=8.996287 s  computo=8.989326 s  admin=0.006961 s
+    pacheco  P=4  total=6.608347 s  computo=6.602530 s  admin=0.005817 s
+    pacheco  P=5  total=5.361841 s  computo=5.355261 s  admin=0.006580 s
+    ciclica  P=1  total=49.942239 s  computo=49.937110 s  admin=0.005129 s
+    ciclica  P=2  total=24.947254 s  computo=24.941672 s  admin=0.005582 s
+    ciclica  P=3  total=16.678871 s  computo=16.673290 s  admin=0.005581 s
+    ciclica  P=4  total=12.464582 s  computo=12.458797 s  admin=0.005785 s
+    ciclica  P=5  total=10.026935 s  computo=10.020869 s  admin=0.006066 s
+  ---------------- RONDA 4 de 4 ----------------
+    pacheco  P=1  total=26.294101 s  computo=26.288700 s  admin=0.005401 s
+    pacheco  P=2  total=13.126777 s  computo=13.120842 s  admin=0.005935 s
+    pacheco  P=3  total=8.837684 s  computo=8.830991 s  admin=0.006693 s
+    pacheco  P=4  total=6.569977 s  computo=6.564225 s  admin=0.005752 s
+    pacheco  P=5  total=5.258944 s  computo=5.253002 s  admin=0.005942 s
+    ciclica  P=1  total=49.947282 s  computo=49.941788 s  admin=0.005494 s
+    ciclica  P=2  total=24.945648 s  computo=24.939075 s  admin=0.006573 s
+    ciclica  P=3  total=16.676112 s  computo=16.669717 s  admin=0.006395 s
+    ciclica  P=4  total=12.505511 s  computo=12.499312 s  admin=0.006199 s
+    ciclica  P=5  total=10.054994 s  computo=10.048514 s  admin=0.006480 s
+  ---------------- RONDA 5 de 5 ----------------
+    pacheco  P=1  total=26.268446 s  computo=26.263321 s  admin=0.005125 s
+    pacheco  P=2  total=13.143666 s  computo=13.138033 s  admin=0.005633 s
+    pacheco  P=3  total=8.758242 s  computo=8.751585 s  admin=0.006657 s
+    pacheco  P=4  total=6.582449 s  computo=6.576577 s  admin=0.005872 s
+    pacheco  P=5  total=5.278823 s  computo=5.272325 s  admin=0.006498 s
+    ciclica  P=1  total=50.135189 s  computo=50.130180 s  admin=0.005009 s
+    ciclica  P=2  total=25.024343 s  computo=25.018260 s  admin=0.006083 s
+    ciclica  P=3  total=16.853867 s  computo=16.847502 s  admin=0.006365 s
+    ciclica  P=4  total=12.485657 s  computo=12.479812 s  admin=0.005845 s
+    ciclica  P=5  total=10.075504 s  computo=10.069730 s  admin=0.005774 s

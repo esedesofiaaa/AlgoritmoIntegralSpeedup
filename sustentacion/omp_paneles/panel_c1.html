@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .tesis { font-family: Cambria, Georgia, serif; font-size: 27px; line-height: 1.25; margin-bottom: 20px; }
+ .g { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+ .col h4 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #8A8983; margin-bottom: 10px; }
+ .dato { display: flex; align-items: baseline; gap: 12px; margin-bottom: 11px; font-size: 17px; }
+ .dato b { font-family: Cambria, Georgia, serif; font-size: 26px; min-width: 128px; white-space: nowrap; }
+ .fund p { font-size: 17px; margin-bottom: 10px; }
+ .fuente { color: #8A8983; font-size: 14.5px; margin-top: 8px; }
+</style></head><body>
+<div class="tesis">OpenMP escala casi linealmente hasta 5 hilos, con las dos propuestas.</div>
+<div class="g">
+ <div class="col"><h4>Lo que muestran los datos</h4><div class="dato"><b class="azul">4,970</b><span>speedup de cómputo de bloques con 5 hilos</span></div><div class="dato"><b class="naranja">4,978</b><span>speedup de cómputo de la cíclica</span></div><div class="dato"><b class="azul">≥ 99,4 %</b><span>eficiencia en todo P</span></div><div class="dato"><b class="azul">≤ 0,88 %</b><span>variación entre corridas (CV)</span></div><div class="dato"><b class="azul">0,17 %</b><span>fracción serial del tiempo total (bloques)</span></div></div>
+ <div class="col tarjeta fund"><h4>Fundamento</h4><p><b>El problema es casi perfectamente paralelo:</b> cada trapecio se calcula sin depender de otro y solo hay una sincronización, la suma final de P valores.</p><p><b>Ley de Amdahl:</b> S(P) = 1 / (f + (1 − f)/P). Con la fracción serial medida, f = 0,17 %, da S(5) ≈ 4,97: lo que se midió.</p><p><b>Karp–Flatt</b> (fracción serial experimental) queda entre 0,02 % y 0,24 %, <b>sin tendencia a crecer con P</b>: no aparece un costo que aumente con los hilos.</p><div class="fuente">Ajuste por mínimos cuadrados sobre las 100 corridas (R² ≥ 0,99996). analisis/analizar.py.</div></div>
+</div></body></html>

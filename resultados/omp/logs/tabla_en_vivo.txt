@@ -1,0 +1,14 @@
+
+  propuesta P  rondas  computo (s)  CV %    speedup   eficiencia  speedup total
+  pacheco   1  10      26.2648      0.092   1.000     100.0 %     1.000
+  pacheco   2  10      13.1421      0.237   1.999     99.9 %      1.998
+  pacheco   3  10      8.7972       0.832   2.986     99.5 %      2.984
+  pacheco   4  10      6.5861       0.497   3.988     99.7 %      3.985
+  pacheco   5  10      5.2844       0.679   4.970     99.4 %      4.965
+  ciclica   1  10      49.9916      0.195   1.000     100.0 %     1.000
+  ciclica   2  10      25.0507      0.571   1.996     99.8 %      1.995
+  ciclica   3  10      16.6916      0.472   2.995     99.8 %      2.994
+  ciclica   4  10      12.5070      0.503   3.997     99.9 %      3.996
+  ciclica   5  10      10.0429      0.479   4.978     99.6 %      4.975
+
+  corridas validas: 100 de 100      fuera de tolerancia numerica: 0

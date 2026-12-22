@@ -1,0 +1,117 @@
+======================================================================
+  BENCHMARK  -  2026-09-25T21:23:09+00:00
+======================================================================
+  n                     : 2100000000
+  rondas                : 6 a 10
+  sesion                : perf_s2
+  pausa entre rondas    : 60 s
+  pausa entre corridas  : 5 s
+  salida                : /home/user/resultados/mediciones.csv
+  calentamiento         : si
+
+  ANTES DE SEGUIR, confirma en los 5 nodos (cluster fisico):
+    - turbo desactivado          (cpufreq/boost = 0 en AMD)
+    - modo de energia fijado     (energy_performance_preference)
+    - un proceso por nodo, atado a un nucleo (slots=1, --bind-to core)
+    - nadie usando las maquinas ni el switch
+  Turbo y comprobaciones:  scripts/00_preparar_nodos.sh
+======================================================================
+
+  RONDA DE CALENTAMIENTO (se marca es_calentamiento=1 y el analisis la filtra)
+    pacheco  P=1  total=26.667435 s  computo=26.163075 s  admin=0.504360 s  (calentamiento)
+    pacheco  P=2  total=13.609207 s  computo=13.076900 s  admin=0.532307 s  (calentamiento)
+    pacheco  P=3  total=9.267703 s  computo=8.720655 s  admin=0.547048 s  (calentamiento)
+    pacheco  P=4  total=7.106841 s  computo=6.541909 s  admin=0.564932 s  (calentamiento)
+    pacheco  P=5  total=5.815863 s  computo=5.236440 s  admin=0.579423 s  (calentamiento)
+    ciclica  P=1  total=51.217506 s  computo=50.739077 s  admin=0.478429 s  (calentamiento)
+    ciclica  P=2  total=25.908534 s  computo=25.361480 s  admin=0.547054 s  (calentamiento)
+    ciclica  P=3  total=17.496375 s  computo=16.917190 s  admin=0.579185 s  (calentamiento)
+    ciclica  P=4  total=13.269321 s  computo=12.688242 s  admin=0.581079 s  (calentamiento)
+    ciclica  P=5  total=10.754663 s  computo=10.162109 s  admin=0.592554 s  (calentamiento)
+
+  ---------------- RONDA 6 de 10 ----------------
+    pacheco  P=1  total=26.645335 s  computo=26.153766 s  admin=0.491569 s
+    pacheco  P=2  total=13.618485 s  computo=13.074370 s  admin=0.544115 s
+    pacheco  P=3  total=9.291379 s  computo=8.725102 s  admin=0.566277 s
+    pacheco  P=4  total=7.114407 s  computo=6.543398 s  admin=0.571009 s
+    pacheco  P=5  total=5.825863 s  computo=5.236567 s  admin=0.589296 s
+    ciclica  P=1  total=51.314663 s  computo=50.829921 s  admin=0.484742 s
+    ciclica  P=2  total=25.969477 s  computo=25.381346 s  admin=0.588131 s
+    ciclica  P=3  total=17.520376 s  computo=16.927167 s  admin=0.593209 s
+    ciclica  P=4  total=13.249180 s  computo=12.694441 s  admin=0.554739 s
+    ciclica  P=5  total=10.766240 s  computo=10.162933 s  admin=0.603307 s
+    ... pausa de 60 s entre rondas ...
+
+  ---------------- RONDA 7 de 10 ----------------
+    pacheco  P=1  total=26.931656 s  computo=26.140223 s  admin=0.791433 s
+    pacheco  P=2  total=13.642631 s  computo=13.077625 s  admin=0.565006 s
+    pacheco  P=3  total=9.293179 s  computo=8.722832 s  admin=0.570347 s
+    pacheco  P=4  total=7.116066 s  computo=6.544690 s  admin=0.571376 s
+    pacheco  P=5  total=5.789242 s  computo=5.234935 s  admin=0.554307 s
+    ciclica  P=1  total=51.273504 s  computo=50.762801 s  admin=0.510703 s
+    ciclica  P=2  total=25.927243 s  computo=25.377636 s  admin=0.549607 s
+    ciclica  P=3  total=17.507666 s  computo=16.928021 s  admin=0.579645 s
+    ciclica  P=4  total=13.288682 s  computo=12.694767 s  admin=0.593915 s
+    ciclica  P=5  total=10.743312 s  computo=10.156581 s  admin=0.586731 s
+    ... pausa de 60 s entre rondas ...
+
+  ---------------- RONDA 8 de 10 ----------------
+    pacheco  P=1  total=26.901009 s  computo=26.151066 s  admin=0.749943 s
+    pacheco  P=2  total=13.632885 s  computo=13.078111 s  admin=0.554774 s
+    pacheco  P=3  total=9.300316 s  computo=8.727272 s  admin=0.573044 s
+    pacheco  P=4  total=7.095825 s  computo=6.543047 s  admin=0.552778 s
+    pacheco  P=5  total=5.832520 s  computo=5.236868 s  admin=0.595652 s
+    ciclica  P=1  total=51.284011 s  computo=50.778648 s  admin=0.505363 s
+    ciclica  P=2  total=25.927916 s  computo=25.382817 s  admin=0.545099 s
+    ciclica  P=3  total=17.476063 s  computo=16.928867 s  admin=0.547196 s
+    ciclica  P=4  total=13.254667 s  computo=12.700375 s  admin=0.554292 s
+    ciclica  P=5  total=10.738659 s  computo=10.155561 s  admin=0.583098 s
+    ... pausa de 60 s entre rondas ...
+
+  ---------------- RONDA 9 de 10 ----------------
+    pacheco  P=1  total=26.862504 s  computo=26.146733 s  admin=0.715771 s
+    pacheco  P=2  total=13.646789 s  computo=13.082273 s  admin=0.564516 s
+    pacheco  P=3  total=9.287529 s  computo=8.721877 s  admin=0.565652 s
+    pacheco  P=4  total=7.118762 s  computo=6.543913 s  admin=0.574849 s
+    pacheco  P=5  total=5.788310 s  computo=5.236816 s  admin=0.551494 s
+    ciclica  P=1  total=51.265332 s  computo=50.782741 s  admin=0.482591 s
+    ciclica  P=2  total=25.909002 s  computo=25.378205 s  admin=0.530797 s
+    ciclica  P=3  total=17.487690 s  computo=16.919190 s  admin=0.568500 s
+    ciclica  P=4  total=13.249137 s  computo=12.696891 s  admin=0.552246 s
+    ciclica  P=5  total=10.740350 s  computo=10.157403 s  admin=0.582947 s
+    ... pausa de 60 s entre rondas ...
+
+  ---------------- RONDA 10 de 10 ----------------
+    pacheco  P=1  total=26.889926 s  computo=26.165542 s  admin=0.724384 s
+    pacheco  P=2  total=13.625389 s  computo=13.077742 s  admin=0.547647 s
+    pacheco  P=3  total=9.307200 s  computo=8.723219 s  admin=0.583981 s
+    pacheco  P=4  total=7.124205 s  computo=6.545609 s  admin=0.578596 s
+    pacheco  P=5  total=5.822708 s  computo=5.238140 s  admin=0.584568 s
+    ciclica  P=1  total=51.275433 s  computo=50.776919 s  admin=0.498514 s
+    ciclica  P=2  total=25.938732 s  computo=25.389411 s  admin=0.549321 s
+    ciclica  P=3  total=17.513717 s  computo=16.954131 s  admin=0.559586 s
+    ciclica  P=4  total=13.262806 s  computo=12.697037 s  admin=0.565769 s
+    ciclica  P=5  total=10.724556 s  computo=10.155599 s  admin=0.568957 s
+
+======================================================================
+  RESUMEN
+======================================================================
+  corridas validas de esta tanda : 50
+  corridas fallidas              : 0
+  fuera de tolerancia numerica   : 0
+  lineas totales en el CSV       : 120
+  duracion                       : 27m 10s
+  archivo                        : /home/user/resultados/mediciones.csv
+  copia de seguridad: /tmp/mediciones_perf_s2.csv
+
+  IMPORTANTE: /home vive en RAM. Copia el CSV FUERA del maestro ANTES
+  de apagar nada. Desde el portatil conectado al switch:
+    scp user@10.11.12.1:/home/user/resultados/mediciones.csv ./resultados/
+  o a una USB montada en el maestro:  cp /home/user/resultados/mediciones.csv /media/<usb>/ && sync
+
+  AL TERMINAR TODAS LAS SESIONES (no entre una y otra):
+      bash scripts/00_preparar_nodos.sh --restaurar   # reactiva el turbo
+
+  Siguiente fase: analisis (medias, medianas, desviacion, speedup,
+  eficiencia, ajuste de Amdahl por minimos cuadrados y graficas).
+======================================================================

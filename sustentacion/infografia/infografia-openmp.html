@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>OpenMP en una página</title>
+<style>
+  @page { size: A3; margin: 0; }
+  :root {
+    --noche: #14213D; --tinta: #1F2933; --tinta2: #52514E; --tinta3: #8A8983;
+    --azul: #2A78D6; --naranja: #EB6834; --suave: #F3F5F8; --linea: #D9DDE3;
+    --hielo: #C9D6EA; --blanco: #FFFFFF; --codigo: #1E2530;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--blanco); }
+  /* Diseno en un lienzo de 297/Z x 420/Z mm ampliado con zoom Z: llena un A3
+     con letra un Z mayor que la de diseno. */
+  body {
+    zoom: 1.1; width: calc(297mm / 1.1); height: calc(420mm / 1.1); overflow: hidden;
+    font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    color: var(--tinta); font-size: 7.4pt; line-height: 1.3;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .pagina { width: 100%; height: 100%; display: flex; flex-direction: column; }
+
+  /* ------------------------------------------------------------ cabecera */
+  header {
+    background: var(--noche); color: var(--blanco);
+    padding: 7mm 10mm 5.5mm; display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  .kicker { font-size: 6.8pt; letter-spacing: .16em; text-transform: uppercase; color: var(--hielo); }
+  h1 { font-family: Cambria, Georgia, serif; font-size: 25pt; line-height: 1.05; margin-top: 2mm; }
+  h1 span { color: #7FB2F0; }
+  .bajada { color: var(--hielo); font-size: 8.6pt; margin-top: 2.5mm; max-width: 120mm; }
+  .sello {
+    text-align: right; font-size: 6.8pt; color: var(--hielo); line-height: 1.5;
+  }
+  .sello b { display: block; font-family: Cambria, Georgia, serif; font-size: 18pt; color: var(--blanco); line-height: 1; }
+
+  main { flex: 1; padding: 4mm 10mm 2.5mm; display: grid; gap: 2.8mm;
+         grid-template-columns: repeat(6, 1fr); grid-auto-rows: min-content; }
+  .ancho { grid-column: span 6; } .medio { grid-column: span 3; } .tercio { grid-column: span 2; }
+
+  section h2 {
+    font-family: Cambria, Georgia, serif; font-size: 10.6pt; margin-bottom: 1.5mm;
+    display: flex; align-items: center; gap: 2.5mm;
+  }
+  .num {
+    width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--azul); color: var(--blanco);
+    font-family: "Avenir Next", Arial, sans-serif; font-size: 7pt; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+  }
+  .num.n { background: var(--naranja); }
+  .tarjeta { background: var(--suave); border-radius: 2.2mm; padding: 2.6mm 3mm; }
+  p + p { margin-top: 1.4mm; }
+  code, .mono { font-family: Menlo, "Courier New", monospace; font-size: 6.9pt; white-space: nowrap; }
+  .chip {
+    display: inline-block; font-family: Menlo, monospace; font-size: 6.6pt; white-space: nowrap;
+    background: var(--blanco); border: .25mm solid var(--linea); border-radius: 1.2mm;
+    padding: .3mm 1.4mm; margin: .5mm .6mm .5mm 0; color: var(--tinta);
+  }
+  .muted { color: var(--tinta2); }
+  .fuente { color: var(--tinta3); font-size: 6.2pt; margin-top: 1.1mm; }
+
+  /* ------------------------------------------------ 1. tres piezas */
+  .piezas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.4mm; }
+  .pieza { background: var(--suave); border-radius: 2.2mm; padding: 2.4mm 2.8mm; }
+  .pieza h3 { font-size: 8.2pt; margin-bottom: .8mm; }
+  .pieza .ej { margin-top: 1.1mm; }
+
+  /* ------------------------------------------------ 2. modelo de ejecucion */
+  .fj { width: 100%; height: auto; display: block; margin: .5mm 0 1mm; }
+
+  /* ------------------------------------------------ 3. memoria */
+  .mem { width: 100%; height: auto; display: block; margin: .5mm 0 1mm; }
+
+  /* ------------------------------------------------ 4. codigo */
+  pre {
+    background: var(--codigo); color: #E6EDF3; border-radius: 2.2mm;
+    padding: 2.6mm 3mm; font-family: Menlo, "Courier New", monospace; font-size: 6.7pt; line-height: 1.45;
+    white-space: pre; overflow: hidden;
+  }
+  pre .k { color: #7FB2F0; } pre .c { color: #8B98A8; } pre .o { color: #F4A57F; }
+  .anot { display: grid; grid-template-columns: auto 1fr; gap: .7mm 2.2mm; margin-top: 1.4mm; font-size: 7.3pt; }
+  .anot code { color: var(--azul); font-weight: 600; }
+
+  /* ------------------------------------------------ 5. constructos */
+  .grid6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2mm; }
+  .grid6 .tarjeta h3 { font-size: 8pt; margin-bottom: .5mm; }
+  .grid6 .tarjeta p { font-size: 7.1pt; color: var(--tinta2); }
+
+  /* ------------------------------------------------ tablas */
+  table { width: 100%; border-collapse: collapse; font-size: 7.2pt; }
+  td { padding: .8mm 1.2mm; border-bottom: .25mm solid var(--linea); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { white-space: nowrap; }
+  td:first-child code { color: var(--azul); font-weight: 600; }
+
+  /* ------------------------------------------------ schedule */
+  .sched { width: 100%; height: auto; display: block; margin: .6mm 0 1mm; }
+
+  /* ------------------------------------------------ cuidados */
+  .cuidados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4mm; }
+  .cuidado { border-radius: 2.2mm; padding: 2.4mm 2.8mm; background: #FDF0EA; }
+  .cuidado h3 { font-size: 8pt; margin-bottom: .6mm; color: #B4461C; }
+  .cuidado p { font-size: 7.2pt; }
+
+  footer {
+    background: var(--noche); color: var(--hielo); font-size: 6.4pt;
+    padding: 2.6mm 10mm; display: flex; justify-content: space-between; gap: 6mm;
+  }
+  footer b { color: var(--blanco); }
+</style>
+</head>
+<body>
+<div class="pagina">
+
+<header>
+  <div>
+    <div class="kicker">Guía visual · Especificación OpenMP API 6.0</div>
+    <h1>OpenMP <span>en una página</span></h1>
+    <p class="bajada">El estándar para paralelizar programas en C, C++ y Fortran
+      <b>dentro de una sola máquina</b>, repartiendo el trabajo entre hilos que comparten la memoria.</p>
+  </div>
+  <div class="sello"><b>6.0</b>noviembre de 2024<br>OpenMP Architecture Review Board<br>964 páginas</div>
+</header>
+
+<main>
+
+  <!-- 1 ---------------------------------------------------------------->
+  <section class="ancho">
+    <h2><span class="num">1</span>¿Qué define el estándar?</h2>
+    <div class="piezas">
+      <div class="pieza"><h3>Directivas</h3>
+        <p>El compilador las convierte en código paralelo (con <code>-fopenmp</code>); sin esa opción se ignoran.</p>
+        <p class="ej"><span class="chip">#pragma omp parallel</span></p></div>
+      <div class="pieza"><h3>Rutinas</h3>
+        <p>Consultan y controlan la ejecución desde el código.</p>
+        <p class="ej"><span class="chip">omp_get_thread_num()</span><span class="chip">omp_get_num_threads()</span><span class="chip">omp_get_wtime()</span></p></div>
+      <div class="pieza"><h3>Variables de entorno</h3>
+        <p>Configuran la ejecución sin recompilar (sección 8).</p>
+        <p class="ej"><span class="chip">OMP_NUM_THREADS=5</span></p></div>
+      <div class="pieza"><h3>Herramientas</h3>
+        <p>Interfaces para perfiladores y depuradores.</p>
+        <p class="ej"><span class="chip">OMPT</span><span class="chip">OMPD</span></p></div>
+    </div>
+    <p class="fuente">El paralelismo lo dirige el programador: el estándar no obliga al compilador a detectar
+      dependencias, carreras de datos ni interbloqueos (§1.1).</p>
+  </section>
+
+  <!-- 2 ---------------------------------------------------------------->
+  <section class="tarjeta medio">
+    <h2><span class="num">2</span>Modelo de ejecución</h2>
+    <svg class="fj" viewBox="0 0 300 118" xmlns="http://www.w3.org/2000/svg" font-family="Avenir Next, Arial" font-size="7.4">
+      <line x1="8" y1="59" x2="60" y2="59" stroke="#14213D" stroke-width="2.4"/>
+      <line x1="240" y1="59" x2="292" y2="59" stroke="#14213D" stroke-width="2.4"/>
+      <g stroke="#2A78D6" stroke-width="2" fill="none">
+        <path d="M60 59 C78 59 78 19 96 19 H204 C222 19 222 59 240 59"/>
+        <path d="M60 59 C78 59 78 39 96 39 H204 C222 39 222 59 240 59"/>
+        <line x1="60" y1="59" x2="240" y2="59"/>
+        <path d="M60 59 C78 59 78 79 96 79 H204 C222 79 222 59 240 59"/>
+        <path d="M60 59 C78 59 78 99 96 99 H204 C222 99 222 59 240 59"/>
+      </g>
+      <g fill="#2A78D6">
+        <circle cx="96" cy="19" r="2.6"/><circle cx="96" cy="39" r="2.6"/><circle cx="96" cy="59" r="2.6"/>
+        <circle cx="96" cy="79" r="2.6"/><circle cx="96" cy="99" r="2.6"/>
+      </g>
+      <rect x="236" y="10" width="8" height="98" rx="2" fill="#EB6834"/>
+      <circle cx="60" cy="59" r="4" fill="#14213D"/>
+      <text x="8" y="50" fill="#1F2933" font-weight="700">hilo inicial</text>
+      <text x="8" y="72" fill="#52514E">código secuencial</text>
+      <text x="112" y="14" fill="#52514E">hilo 0 (primario)</text>
+      <text x="112" y="114" fill="#52514E">hilo 4</text>
+      <text x="150" y="54" fill="#1F2933" font-weight="700" text-anchor="middle">equipo de hilos</text>
+      <text x="150" y="72" fill="#52514E" text-anchor="middle">región parallel</text>
+      <text x="256" y="72" fill="#52514E">sigue el</text>
+      <text x="256" y="81" fill="#52514E">hilo inicial</text>
+      <text x="249" y="32" fill="#EB6834" font-weight="700">barrera</text>
+      <text x="249" y="41" fill="#EB6834" font-weight="700">implícita</text>
+    </svg>
+    <p>Un <b>hilo inicial</b> ejecuta el programa. En <code>parallel</code> se forma un <b>equipo de hilos</b>;
+      al final, una <b>barrera implícita</b> espera a todos y sigue un solo hilo (modelo <i>fork-join</i>).
+      También reparte <b>tareas</b> (<code>task</code>) y envía código a <b>dispositivos</b> como una GPU
+      (<code>target</code>).</p>
+    <p class="fuente">§1.2 Execution Model</p>
+  </section>
+
+  <!-- 3 ---------------------------------------------------------------->
+  <section class="tarjeta medio">
+    <h2><span class="num">3</span>Modelo de memoria</h2>
+    <svg class="mem" viewBox="0 0 300 118" xmlns="http://www.w3.org/2000/svg" font-family="Avenir Next, Arial" font-size="7.4">
+      <rect x="20" y="78" width="260" height="32" rx="5" fill="#14213D"/>
+      <text x="150" y="92" fill="#FFFFFF" font-weight="700" text-anchor="middle">memoria compartida</text>
+      <text x="150" y="103" fill="#C9D6EA" text-anchor="middle">variables shared: una sola copia, todos la ven</text>
+      <g font-weight="700" text-anchor="middle">
+        <rect x="20" y="8" width="72" height="44" rx="4" fill="#FFFFFF" stroke="#D9DDE3"/>
+        <rect x="114" y="8" width="72" height="44" rx="4" fill="#FFFFFF" stroke="#D9DDE3"/>
+        <rect x="208" y="8" width="72" height="44" rx="4" fill="#FFFFFF" stroke="#D9DDE3"/>
+        <text x="56" y="20" fill="#2A78D6">hilo 0</text>
+        <text x="150" y="20" fill="#2A78D6">hilo 1</text>
+        <text x="244" y="20" fill="#2A78D6">hilo 2</text>
+      </g>
+      <g fill="#52514E" text-anchor="middle" font-size="6.6">
+        <text x="56" y="32">vista temporal</text><text x="56" y="41">(registros, caché)</text>
+        <text x="150" y="32">vista temporal</text><text x="150" y="41">(registros, caché)</text>
+        <text x="244" y="32">vista temporal</text><text x="244" y="41">(registros, caché)</text>
+      </g>
+      <g stroke="#2A78D6" stroke-width="1.4">
+        <line x1="56" y1="52" x2="56" y2="78"/><line x1="150" y1="52" x2="150" y2="78"/><line x1="244" y1="52" x2="244" y2="78"/>
+      </g>
+      <g fill="#EB6834" font-size="6.6" text-anchor="middle">
+        <text x="103" y="68">flush</text><text x="197" y="68">flush</text>
+      </g>
+    </svg>
+    <p>Todos los hilos ven <b>la misma memoria</b>, con <b>consistencia relajada</b>: cada hilo trabaja sobre
+      su <b>vista temporal</b> y los cambios se hacen visibles en puntos de sincronización (<code>flush</code>,
+      barreras). Por eso OpenMP corre en <b>un solo computador</b>; entre máquinas se usa MPI.</p>
+    <p class="fuente">§1.3 Memory Model</p>
+  </section>
+
+  <!-- 4 ---------------------------------------------------------------->
+  <section class="ancho">
+    <h2><span class="num">4</span>Cómo se escribe: sintaxis y ejemplo</h2>
+    <div style="display:grid; grid-template-columns: 1.15fr 1fr; gap: 4mm;">
+      <div>
+<pre><span class="k">double</span> suma = 0.0;
+<span class="o">#pragma omp parallel for reduction(+:suma) schedule(static)</span>
+<span class="k">for</span> (<span class="k">long</span> i = 0; i &lt; n; i++)
+    suma += f(a + i * h);       <span class="c">// cada hilo, su parte</span>
+<span class="c">// compilar:  g++ -O2 -fopenmp suma.cpp</span>
+<span class="c">// ejecutar:  OMP_NUM_THREADS=5 ./a.out</span></pre>
+      </div>
+      <div>
+        <p><b>Forma general</b> en C/C++:</p>
+        <p style="margin-top:.6mm"><span class="chip">#pragma omp directiva [cláusulas]</span></p>
+        <p style="margin-top:.6mm">o en C++: <span class="chip">[[omp::directive(parallel)]]</span></p>
+        <div class="anot">
+          <code>parallel</code><span>crea el equipo de hilos</span>
+          <code>for</code><span>reparte las iteraciones del bucle entre ellos</span>
+          <code>reduction(+:suma)</code><span>cada hilo suma en su copia; al final se combinan</span>
+          <code>schedule(static)</code><span>bloques fijos, decididos de antemano</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 ---------------------------------------------------------------->
+  <section class="ancho">
+    <h2><span class="num">5</span>Los constructos principales</h2>
+    <div class="grid6">
+      <div class="tarjeta"><h3>Generar paralelismo</h3>
+        <p><span class="chip">parallel</span><span class="chip">teams</span><span class="chip">simd</span><br>equipos de hilos, vectorización</p></div>
+      <div class="tarjeta"><h3>Repartir el trabajo</h3>
+        <p><span class="chip">for</span><span class="chip">sections</span><span class="chip">single</span><span class="chip">distribute</span><br>dividir bucles o bloques</p></div>
+      <div class="tarjeta"><h3>Tareas</h3>
+        <p><span class="chip">task</span><span class="chip">taskloop</span><span class="chip">taskwait</span><br>trabajo irregular o recursivo</p></div>
+      <div class="tarjeta"><h3>Sincronizar</h3>
+        <p><span class="chip">barrier</span><span class="chip">critical</span><span class="chip">atomic</span><span class="chip">flush</span><br>ordenar y proteger accesos</p></div>
+      <div class="tarjeta"><h3>Dispositivos</h3>
+        <p><span class="chip">target</span><span class="chip">map(...)</span><br>código y datos a una GPU</p></div>
+      <div class="tarjeta"><h3>Transformar bucles</h3>
+        <p><span class="chip">tile</span><span class="chip">unroll</span><br>reorganizar o desenrollar bucles</p></div>
+    </div>
+  </section>
+
+  <!-- 6 ---------------------------------------------------------------->
+  <section class="tarjeta medio">
+    <h2><span class="num">6</span>¿Compartido o privado?</h2>
+    <table>
+      <tr><td><code>shared</code></td><td>una sola variable para todos los hilos</td></tr>
+      <tr><td><code>private</code></td><td>cada hilo tiene su propia copia, sin valor inicial</td></tr>
+      <tr><td><code>firstprivate</code></td><td>copia propia que arranca con el valor de afuera</td></tr>
+      <tr><td><code>lastprivate</code></td><td>al salir, toma el valor de la última iteración</td></tr>
+      <tr><td><code>reduction</code></td><td>copia por hilo, combinada al final (<code>+</code>, <code>*</code>, <code>max</code>…)</td></tr>
+    </table>
+    <p class="fuente">§1.3 y §7: atributos de datos</p>
+  </section>
+
+  <!-- 7 ---------------------------------------------------------------->
+  <section class="tarjeta medio">
+    <h2><span class="num">7</span>Cómo se reparten las iteraciones</h2>
+    <svg class="sched" viewBox="0 0 300 64" xmlns="http://www.w3.org/2000/svg" font-family="Avenir Next, Arial" font-size="7">
+      <text x="0" y="12" fill="#1F2933" font-weight="700">static</text>
+      <g transform="translate(42,3) scale(0.82,1)">
+        <rect x="0" y="0" width="60" height="12" fill="#14213D"/><rect x="61" y="0" width="60" height="12" fill="#2A78D6"/>
+        <rect x="122" y="0" width="60" height="12" fill="#7FB2F0"/><rect x="183" y="0" width="60" height="12" fill="#C9D6EA"/>
+      </g>
+      <text x="0" y="34" fill="#1F2933" font-weight="700">static, 1</text>
+      <g transform="translate(42,25) scale(0.82,1)">
+        <rect x="0" y="0" width="14" height="12" fill="#14213D"/><rect x="15" y="0" width="14" height="12" fill="#2A78D6"/>
+        <rect x="30" y="0" width="14" height="12" fill="#7FB2F0"/><rect x="45" y="0" width="14" height="12" fill="#C9D6EA"/>
+        <rect x="61" y="0" width="14" height="12" fill="#14213D"/><rect x="76" y="0" width="14" height="12" fill="#2A78D6"/>
+        <rect x="91" y="0" width="14" height="12" fill="#7FB2F0"/><rect x="106" y="0" width="14" height="12" fill="#C9D6EA"/>
+        <rect x="122" y="0" width="14" height="12" fill="#14213D"/><rect x="137" y="0" width="14" height="12" fill="#2A78D6"/>
+        <rect x="152" y="0" width="14" height="12" fill="#7FB2F0"/><rect x="167" y="0" width="14" height="12" fill="#C9D6EA"/>
+        <rect x="183" y="0" width="14" height="12" fill="#14213D"/><rect x="198" y="0" width="14" height="12" fill="#2A78D6"/>
+        <rect x="213" y="0" width="14" height="12" fill="#7FB2F0"/><rect x="228" y="0" width="14" height="12" fill="#C9D6EA"/>
+      </g>
+      <text x="0" y="56" fill="#1F2933" font-weight="700">dynamic</text>
+      <g transform="translate(42,47) scale(0.82,1)">
+        <rect x="0" y="0" width="29" height="12" fill="#14213D"/><rect x="30" y="0" width="29" height="12" fill="#2A78D6"/>
+        <rect x="60" y="0" width="29" height="12" fill="#7FB2F0"/><rect x="90" y="0" width="29" height="12" fill="#2A78D6"/>
+        <rect x="120" y="0" width="29" height="12" fill="#C9D6EA"/><rect x="150" y="0" width="29" height="12" fill="#14213D"/>
+        <rect x="180" y="0" width="29" height="12" fill="#7FB2F0"/><rect x="210" y="0" width="33" height="12" fill="#2A78D6"/>
+      </g>
+      <g font-size="6.4" fill="#52514E">
+        <text x="294" y="12" text-anchor="end">bloques</text>
+        <text x="294" y="34" text-anchor="end">cíclico</text>
+        <text x="294" y="56" text-anchor="end">a pedido</text>
+      </g>
+    </svg>
+    <p style="font-size:7.1pt">Cada color es un hilo. <code>schedule</code> acepta <b>static</b> (fijo),
+      <b>dynamic</b> (cada hilo pide otro trozo al terminar), <b>guided</b> (trozos que se achican) y
+      <b>auto</b>; con <code>runtime</code> lo elige <code>OMP_SCHEDULE</code>.</p>
+    <p class="fuente">§13.6.3 schedule Clause</p>
+  </section>
+
+  <!-- 8 ---------------------------------------------------------------->
+  <section class="tarjeta ancho">
+    <h2><span class="num">8</span>Variables de entorno: cuántos hilos, dónde corren, cómo se reparten</h2>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 5mm;">
+    <table>
+      <tr><td><code>OMP_NUM_THREADS</code></td><td>cuántos hilos usar</td></tr>
+      <tr><td><code>OMP_DYNAMIC</code></td><td>si el runtime puede dar menos hilos de los pedidos</td></tr>
+      <tr><td><code>OMP_SCHEDULE</code></td><td>reparto de los bucles con <span class="mono">schedule(runtime)</span></td></tr>
+      <tr><td><code>OMP_WAIT_POLICY</code></td><td>hilos en espera: giran (<span class="mono">active</span>) o duermen (<span class="mono">passive</span>)</td></tr>
+    </table>
+    <table>
+      <tr><td><code>OMP_PLACES</code></td><td>lugares: <span class="mono">threads</span>, <span class="mono">cores</span>,
+        <span class="mono">ll_caches</span>, <span class="mono">numa_domains</span>, <span class="mono">sockets</span> o una lista
+        como <span class="mono">{0},{2},{4}</span></td></tr>
+      <tr><td><code>OMP_PROC_BIND</code></td><td>cómo se ubican: <span class="mono">primary</span>, <span class="mono">close</span>
+        (juntos) o <span class="mono">spread</span> (separados)</td></tr>
+      <tr><td><code>OMP_DISPLAY_AFFINITY</code></td><td>muestra en qué CPU quedó cada hilo</td></tr>
+    </table>
+    </div>
+    <p class="fuente">Fijar los hilos con OMP_PLACES y OMP_PROC_BIND evita que el sistema los mueva entre núcleos.
+      Cap. 4 Environment Variables.</p>
+  </section>
+
+  <!-- 10 --------------------------------------------------------------->
+  <section class="ancho">
+    <h2><span class="num n">!</span>Tres cuidados que el estándar deja al programador</h2>
+    <div class="cuidados">
+      <div class="cuidado"><h3>Carreras de datos</h3>
+        <p>Si dos hilos escriben la misma variable compartida sin protección, el resultado es incorrecto.
+          El compilador no tiene obligación de avisar: se evita con <code>reduction</code>, <code>atomic</code> o
+          <code>critical</code>.</p></div>
+      <div class="cuidado"><h3>Resultados numéricos</h3>
+        <p>Sumar en otro orden cambia el redondeo: con distinto número de hilos, una suma en punto flotante
+          puede diferir en los últimos decimales. El estándar lo reconoce explícitamente (§1.2).</p></div>
+      <div class="cuidado"><h3>Una sola máquina</h3>
+        <p>OpenMP necesita memoria compartida, así que no reparte trabajo entre computadores distintos.
+          Para un clúster se combina con MPI o se usan extensiones de investigación como OMPC.</p></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span><b>Fuente:</b> OpenMP Architecture Review Board, <i>OpenMP Application Programming Interface
+    Specification, Version 6.0</i>, noviembre de 2024. Las secciones citadas (§) son de ese documento.</span>
+  <span style="text-align:right; white-space:nowrap">Sistemas Distribuidos · UPB<br>Sofia Santis · Raul Lozano</span>
+</footer>
+
+</div>
+</body>
+</html>

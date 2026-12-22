@@ -1,0 +1,9 @@
+# Generado por 00_preparar_nodos.sh el 2026-09-25T20:01:42+00:00
+# El maestro va PRIMERO: el rank 0 toma las marcas de tiempo y debe
+# caer en la misma maquina que la shell que ejecuta el benchmark.
+# slots=1 fuerza UN proceso por maquina.
+10.11.12.1      slots=1
+10.11.12.2      slots=1
+10.11.12.3      slots=1
+10.11.12.4      slots=1
+10.11.12.5      slots=1

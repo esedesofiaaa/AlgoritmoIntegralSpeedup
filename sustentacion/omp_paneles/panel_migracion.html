@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .g { display: grid; grid-template-columns: 1.45fr 1fr; gap: 26px; height: 560px; }
+ pre { background: #1E2530; color: #E6EDF3; border-radius: 10px; padding: 16px 18px; font-family: "Courier New", Menlo, monospace;
+       font-size: 15.5px; line-height: 1.5; white-space: pre; }
+ pre .k { color: #7FB2F0; } pre .o { color: #F4A57F; } pre .c { color: #8B98A8; }
+</style></head><body><div class="g">
+<div>
+ <table>
+  <tr><th style="width:30%"></th><th>MPI (clúster)</th><th>OpenMP (un computador)</th></tr>
+  <tr><td><b>Quién trabaja</b></td><td>P procesos, uno por máquina</td><td>P hilos, uno por núcleo</td></tr>
+  <tr><td><b>Memoria</b></td><td>separada: cada proceso la suya</td><td>compartida por todos los hilos</td></tr>
+  <tr><td><b>Lanzar</b></td><td><code>mpirun -np P</code></td><td><code>OMP_NUM_THREADS=P</code></td></tr>
+  <tr><td><b>Quién soy</b></td><td><code>MPI_Comm_rank</code></td><td><code>omp_get_thread_num()</code></td></tr>
+  <tr><td><b>Suma final</b></td><td><code>MPI_Reduce</code></td><td><code>reduction(+:total)</code></td></tr>
+  <tr><td><b>Fijar en núcleo</b></td><td><code>--bind-to core</code></td><td><code>OMP_PLACES</code> + <code>OMP_PROC_BIND</code></td></tr>
+ </table>
+ <p class="muted" style="margin-top:14px; font-size:17px">Los dos algoritmos se conservan <b>idénticos</b>: bloques reparte tramos seguidos,
+  la cíclica reparte <code>i = t, t+P, …</code>. Las 10 áreas salen <b>bit a bit iguales</b> a las de MPI.</p>
+</div>
+<div style="display:flex; flex-direction:column; gap:14px">
+<pre><span class="c">// Esquema simplificado (código real en src/omp/)</span>
+<span class="c">// Bloques: cada hilo, su tramo</span>
+<span class="o">#pragma omp parallel reduction(+:total)</span>
+{
+  <span class="k">int</span> t = omp_get_thread_num();
+  total += Trap(a_de(t), b_de(t), n/P, h);
+}
+
+<span class="c">// Cíclica: cada hilo, uno de cada P</span>
+<span class="o">#pragma omp parallel reduction(+:suma)</span>
+<span class="k">for</span> (i = t; i &lt; n; i += P)
+  suma += f(x[i]) + f(x[i+1]);</pre>
+ <div class="tarjeta" style="font-size:17px"><b>¿Por qué un solo computador?</b><br>
+  OpenMP es un modelo de <b>memoria compartida</b> (especificación 6.0, §1.3): los hilos no
+  pueden repartirse entre máquinas distintas.</div>
+</div>
+</div></body></html>

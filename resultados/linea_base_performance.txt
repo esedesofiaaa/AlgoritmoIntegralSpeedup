@@ -1,0 +1,42 @@
+======================================================================
+  LINEA BASE POR MAQUINA  -  2026-09-25T20:17:27+00:00
+  n = 2100000000    repeticiones = 3    (mas 1 de calentamiento, descartada)
+  Se usa trap_pacheco con -np 1 forzado a cada maquina.
+======================================================================
+
+  10.11.12.1       [cal:26.170350s] 26.156816s 26.156736s 26.166821s   media=26.160s  CV=0.02%  err=2.060652e-12
+  10.11.12.2       [cal:26.170263s] 26.162588s 26.150037s 26.146824s   media=26.153s  CV=0.03%  err=2.060652e-12
+  10.11.12.3       [cal:26.149290s] 26.155082s 26.549253s 26.153191s   media=26.286s  CV=0.71%  err=2.060652e-12
+  10.11.12.4       [cal:26.152692s] 26.170792s 26.165844s 26.161972s   media=26.166s  CV=0.01%  err=2.060652e-12
+  10.11.12.5       [cal:26.151930s] 26.159021s 26.172158s 26.161985s   media=26.164s  CV=0.02%  err=2.060652e-12
+
+======================================================================
+  ANALISIS
+======================================================================
+  maquinas medidas      : 5
+  mas rapida            : 10.11.12.2       26.153 s
+  mas lenta             : 10.11.12.3       26.286 s
+  media                 :  26.186 s
+  FACTOR DE HETEROGENEIDAD (lenta/rapida) = 1.005
+
+  Desviacion de cada maquina respecto de la media:
+    10.11.12.1       26.160 s     -0.1 %   <- MAESTRO ACTUAL
+    10.11.12.2       26.153 s     -0.1 %
+    10.11.12.3       26.286 s     +0.4 %
+    10.11.12.4       26.166 s     -0.1 %
+    10.11.12.5       26.164 s     -0.1 %
+
+  ------------------------------------------------------------------
+  [1] EQUIVALENCIA: maquinas equivalentes (< 5% de diferencia).
+      Es lo esperado en una sala de computo. Sin problema.
+
+  [2] MAESTRO: da igual cual sea, las maquinas son equivalentes.
+
+  [3] VALOR DE n: la maquina mas lenta tarda 26.3 s con pacheco.
+      La propuesta ciclica tardara aproximadamente el doble:
+      ~52.6 s. La ventana objetivo es 20-60 s para ambas.
+      -> n ES ADECUADO.
+  ------------------------------------------------------------------
+
+  Guardado en: /home/user/resultados/linea_base_20260925_201727.txt
+  Siguiente:   bash scripts/02_verificar.sh 2100000000

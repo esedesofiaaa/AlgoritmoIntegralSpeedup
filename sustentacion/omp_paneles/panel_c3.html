@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .tesis { font-family: Cambria, Georgia, serif; font-size: 27px; line-height: 1.25; margin-bottom: 20px; }
+ .g { display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
+ .col h4 { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; color: #8A8983; margin-bottom: 10px; }
+ .dato { display: flex; align-items: baseline; gap: 12px; margin-bottom: 11px; font-size: 17px; }
+ .dato b { font-family: Cambria, Georgia, serif; font-size: 26px; min-width: 128px; white-space: nowrap; }
+ .fund p { font-size: 17px; margin-bottom: 10px; }
+ .fuente { color: #8A8983; font-size: 14.5px; margin-top: 8px; }
+</style></head><body>
+<div class="tesis">En cómputo puro, MPI quedó un poco más cerca del ideal: la diferencia es del hardware, no de OpenMP.</div>
+<div class="g">
+ <div class="col"><h4>Lo que muestran los datos</h4><div class="dato"><b class="naranja">4,995 · 4,990</b><span>speedup de cómputo con 5 nodos (MPI)</span></div><div class="dato"><b class="azul">4,970 · 4,978</b><span>speedup de cómputo con 5 hilos (OpenMP)</span></div><div class="dato"><b class="azul">4,96</b><span>techo del hardware del portátil con 5 hilos, sin turbo (19-sep)</span></div><div class="dato"><b class="azul">0,3–0,5 %</b><span>diferencia entre las dos tecnologías</span></div></div>
+ <div class="col tarjeta fund"><h4>Fundamento</h4><p><b>En OpenMP los 5 hilos comparten un chip:</b> la caché L3, el controlador de memoria y el presupuesto de energía y temperatura. <b>En MPI cada proceso tenía su propio procesador.</b></p><p>Con la misma carga y sin MPI ni OpenMP de por medio, ese portátil ya daba un techo de 4,96 con 5 hilos. La diferencia medida es del mismo tamaño, así que se explica por el hardware compartido.</p><p class="muted">Confianza media-alta: el techo se midió el 19-sep, no en esta sesión.</p><div class="fuente">diag-pack/ y scripts/FASE-2-MEDICION.md §2 (micro-benchmark de 1 a 5 hilos sin turbo).</div></div>
+</div></body></html>

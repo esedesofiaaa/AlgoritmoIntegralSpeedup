@@ -1,0 +1,8 @@
+======================================================================
+  LINEA BASE POR MAQUINA  -  2026-09-25T20:16:27+00:00
+  n = 2100000000    repeticiones = 3    (mas 1 de calentamiento, descartada)
+  Se usa trap_pacheco con -np 1 forzado a cada maquina.
+======================================================================
+
+  10.11.12.1       FALLO FALLO FALLO FALLO   <-- SIN DATOS
+  10.11.12.2       [cal:26.160564s]

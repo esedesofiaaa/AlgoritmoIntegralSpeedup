@@ -1,0 +1,30 @@
+======================================================================
+  CALIBRACION DE n (OpenMP)  -  2026-10-12T16:00:19-05:00
+  n = 2100000000   repeticiones = 3   P = 1 (un hilo, CPU {0})
+======================================================================
+
+  PROPUESTA: pacheco
+    calentamiento : total= 26.476 s   computo=26.472608 s   (descartada)
+    corrida 1     : total= 26.536 s   computo=26.531104 s
+    corrida 2     : total= 26.537 s   computo=26.531823 s
+    corrida 3     : total= 26.995 s   computo=26.989961 s
+    MEDIA de computo (P=1): 26.684 s
+
+  PROPUESTA: ciclica
+    calentamiento : total= 50.020 s   computo=50.014991 s   (descartada)
+    corrida 1     : total= 50.158 s   computo=50.152897 s
+    corrida 2     : total= 50.235 s   computo=50.230101 s
+    corrida 3     : total= 50.256 s   computo=50.251452 s
+    MEDIA de computo (P=1): 50.211 s
+
+======================================================================
+  VEREDICTO
+======================================================================
+  pacheco P=1 :  26.68 s
+  ciclica P=1 :  50.21 s
+  razon ciclica/pacheco = 1.88 (se espera ~2)
+
+  >>> n ES ADECUADO. Las dos propuestas caen en la ventana 20-60 s.
+
+  Duracion estimada del benchmark (10 rondas + calentamiento + pausas): ~47 min
+  Si todo cuadra:   bash scripts/omp/04_benchmark_omp.sh --n 2100000000

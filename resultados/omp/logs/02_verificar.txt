@@ -1,0 +1,80 @@
+======================================================================
+  VERIFICACION PREVIA (OpenMP) - 2026-10-12T15:57:09-05:00
+  n = 2100000000   tolerancia = 1e-10   lugares = {0},{2},{4},{6},{8}
+======================================================================
+
+======================================================================
+  CHEQUEO 0 - Entorno
+======================================================================
+  [OK]    existe bin/omp/trap_pacheco_omp
+  [OK]    existe bin/omp/trap_ciclica_omp
+  [OK]    existe bin/omp/trap_pacheco_omp_debug
+  [OK]    existe bin/omp/trap_ciclica_omp_debug
+  [OK]    turbo desactivado (no_turbo=1)
+
+======================================================================
+  CHEQUEO 1 - El reparto cubre todos los trapecios, sin huecos ni repetidos
+======================================================================
+  Se usa n=12 y P=3 para poder verlo a simple vista.
+
+    [pacheco] hilo 0 (cpu 0): trapecios 0..3  (local_n=4)
+    [pacheco] hilo 2 (cpu 4): trapecios 8..11  (local_n=4)
+    [pacheco] hilo 1 (cpu 2): trapecios 4..7  (local_n=4)
+  [OK]    pacheco: cobertura COMPLETA, union exacta = {0..11}
+
+    [ciclica] hilo 2 (cpu 4): trapecios 2 5 8 11   (4 en total)
+    [ciclica] hilo 1 (cpu 2): trapecios 1 4 7 10   (4 en total)
+    [ciclica] hilo 0 (cpu 0): trapecios 0 3 6 9   (4 en total)
+  [OK]    ciclica: cobertura COMPLETA, union exacta = {0..11}
+
+
+======================================================================
+  CHEQUEO 2 - El area es correcta en las 10 configuraciones
+======================================================================
+  Corriendo con n=2100000000. Esto tarda unos 4 minutos.
+
+  propuesta P  area                     error_rel    estado
+  pacheco   1  24998545.06139354        2.060652e-12 OK
+  pacheco   2  24998545.061420735       9.728044e-13 OK
+  pacheco   3  24998545.06143688        3.269505e-13 OK
+  pacheco   4  24998545.061447047       7.972585e-14 OK
+  pacheco   5  24998545.061450575       2.208481e-13 OK
+  ciclica   1  24998545.06141641        1.145817e-12 OK
+  ciclica   2  24998545.061432891       4.865512e-13 OK
+  ciclica   3  24998545.061437294       3.104093e-13 OK
+  ciclica   4  24998545.061437882       2.868640e-13 OK
+  ciclica   5  24998545.06145088        2.330677e-13 OK
+
+  dispersion relativa entre las 10 areas: 2.294e-12
+  [OK]    las 10 areas coinciden: P=1 y P=5 dan el mismo resultado
+
+======================================================================
+  CHEQUEO 3 - Cada hilo corre en su nucleo y no comparte nucleo
+======================================================================
+  lugares (OMP_PLACES): {0},{2},{4},{6},{8}
+    hilo 1 -> CPU 2 (esperada 2)
+    hilo 4 -> CPU 8 (esperada 8)
+    hilo 0 -> CPU 0 (esperada 0)
+    hilo 3 -> CPU 6 (esperada 6)
+    hilo 2 -> CPU 4 (esperada 4)
+  [OK]    pacheco: 5 hilos en 5 nucleos P distintos, cada uno en el suyo
+    hilo 3 -> CPU 6 (esperada 6)
+    hilo 0 -> CPU 0 (esperada 0)
+    hilo 4 -> CPU 8 (esperada 8)
+    hilo 1 -> CPU 2 (esperada 2)
+    hilo 2 -> CPU 4 (esperada 4)
+  [OK]    ciclica: 5 hilos en 5 nucleos P distintos, cada uno en el suyo
+
+======================================================================
+  CHEQUEO 4 - Los dos relojes internos concuerdan
+======================================================================
+    pacheco   t_computo=5.327099     t_ompwtime=5.327101     |dif|=0.000002 s
+  [OK]    pacheco: los relojes concuerdan
+    ciclica   t_computo=10.137369    t_ompwtime=10.137370    |dif|=0.000001 s
+  [OK]    ciclica: los relojes concuerdan
+
+======================================================================
+  RESULTADO
+======================================================================
+  TODOS LOS CHEQUEOS PASARON.
+  Siguiente paso:   bash scripts/omp/03_calibrar_omp.sh 2100000000

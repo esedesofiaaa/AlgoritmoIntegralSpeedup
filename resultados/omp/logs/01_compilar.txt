@@ -1,0 +1,8 @@
+Compilando pacheco (OpenMP)
+  banderas: -O2 -std=c++11 -Wall -Wextra -fopenmp -lm
+  -> bin/omp/trap_pacheco_omp
+  -> bin/omp/trap_pacheco_omp_debug
+Compilando ciclica (OpenMP)
+  banderas: -O2 -std=c++11 -Wall -Wextra -fopenmp -lm
+  -> bin/omp/trap_ciclica_omp
+  -> bin/omp/trap_ciclica_omp_debug

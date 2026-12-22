@@ -1,0 +1,53 @@
+======================================================================
+  CALIBRACION DE n  -  2026-09-25T20:42:04+00:00
+  n = 2100000000     repeticiones = 3     P = 1
+======================================================================
+
+  Primera corrida de cada propuesta = CALENTAMIENTO, se descarta.
+  (paga la copia del binario por NFS, el handshake SSH y las caches frias)
+
+  ----------------------------------------------------------------
+  PROPUESTA: pacheco
+  ----------------------------------------------------------------
+    calentamiento : total= 26.630 s   computo=26.144987 s   (descartada)
+    corrida 1     : total= 26.655 s   computo=26.155067 s
+                    administracion (mpirun+SSH+Init+Finalize) = 0.500 s
+    corrida 2     : total= 26.641 s   computo=26.153511 s
+                    administracion (mpirun+SSH+Init+Finalize) = 0.487 s
+    corrida 3     : total= 26.663 s   computo=26.169394 s
+                    administracion (mpirun+SSH+Init+Finalize) = 0.494 s
+
+    MEDIA de computo (P=1): 26.159 s
+
+  ----------------------------------------------------------------
+  PROPUESTA: ciclica
+  ----------------------------------------------------------------
+    calentamiento : total= 51.255 s   computo=50.768578 s   (descartada)
+    corrida 1     : total= 51.263 s   computo=50.778819 s
+                    administracion (mpirun+SSH+Init+Finalize) = 0.484 s
+    corrida 2     : total= 51.255 s   computo=50.773651 s
+                    administracion (mpirun+SSH+Init+Finalize) = 0.481 s
+    corrida 3     : total= 51.254 s   computo=50.741728 s
+                    administracion (mpirun+SSH+Init+Finalize) = 0.512 s
+
+    MEDIA de computo (P=1): 50.765 s
+
+======================================================================
+  VEREDICTO
+======================================================================
+  n actual = 2100000000
+    pacheco P=1 :   26.16 s   (n+P  evaluaciones de f)
+    ciclica P=1 :   50.77 s   (2n   evaluaciones de f)
+    razon ciclica/pacheco = 1.94   (se espera ~2)
+
+  >>> n ES ADECUADO. Las dos propuestas caen en la ventana 20-60 s.
+
+  Duracion estimada del benchmark completo:
+    por ronda (10 config.)  :   3.2 min
+    10 rondas + calentamiento:  35.0 min
+    + pausas de 60 s (9)     :  44.0 min
+
+  Referencia medida en el host el 19-sep-2026 (2,3 GHz, sin turbo):
+    11,55 ns por evaluacion de f  ->  pacheco ~24 s, ciclica ~49 s con n=2,1e9
+
+  Si todo cuadra:   bash scripts/04_benchmark.sh --n 2100000000

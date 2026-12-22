@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 26px; }
+ .stat b { display: block; font-family: Cambria, Georgia, serif; font-size: 44px; line-height: 1.1; white-space: nowrap; }
+ .stat span { color: #52514E; font-size: 18px; }
+ .fila { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 16px; font-size: 19.5px; }
+</style></head><body>
+ <div class="stats">
+  <div class="stat"><b class="azul">≈ 4,97</b><span>speedup de cómputo con 5 hilos (OpenMP) · 4,99 con 5 nodos (MPI)</span></div>
+  <div class="stat"><b class="naranja">4,97 vs 4,62</b><span>speedup total de bloques: OpenMP frente a MPI</span></div>
+  <div class="stat"><b class="azul">6 ms vs 0,57 s</b><span>arrancar: crear hilos frente a lanzar procesos en 5 máquinas</span></div>
+ </div>
+ <div class="fila"><span class="num">1</span><div><b>El algoritmo escala igual con las dos tecnologías.</b> La diferencia en cómputo (0,3–0,5 %) es compatible
+   con el techo del hardware del portátil (4,96 medido el 19-sep): los 5 hilos comparten un chip.</div></div>
+ <div class="fila"><span class="num">2</span><div><b>En el speedup total, OpenMP queda casi en el ideal</b> porque su arranque es ~100 veces más barato. En MPI ese
+   costo fijo era lo que separaba el total del ideal (Amdahl).</div></div>
+ <div class="fila"><span class="num">3</span><div><b>La cíclica sigue costando ~1,9 veces más</b> con cualquier P (1,90 en OpenMP, 1,94 en MPI): el costo es del
+   algoritmo, no de la tecnología.</div></div>
+ <p class="muted" style="font-size:15.5px; margin-top:6px">Procesadores distintos (AMD Ryzen en el clúster, Intel en el portátil): se comparan speedups y eficiencias, no tiempos absolutos.</p>
+</body></html>

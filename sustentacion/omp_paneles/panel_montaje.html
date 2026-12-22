@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .g { display: grid; grid-template-columns: 1fr 1.25fr; gap: 26px; height: 560px; }
+ .fila { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 15px; }
+ .nucleos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 10px 0 8px; }
+ .n { border-radius: 8px; height: 58px; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      font-size: 14px; font-weight: 700; }
+ .n small { font-weight: 400; font-size: 12px; }
+ .usa { background: #2A78D6; color: #fff; } .libre { background: #D9DDE3; color: #52514E; } .e { background: #F3F5F8; color: #8A8983; border: 1px dashed #B9B8B2; }
+</style></head><body><div class="g">
+<div class="tarjeta">
+ <h3>El equipo</h3>
+ <table>
+  <tr><td><b>Portátil</b></td><td>ASUS TUF Dash F15</td></tr>
+  <tr><td><b>CPU</b></td><td>Intel Core i7-12650H<br><span class="muted">6 núcleos P (rápidos) + 4 E (eficientes)</span></td></tr>
+  <tr><td><b>Sistema</b></td><td>Fedora 44 · GCC 16.2 · OpenMP 5.2 (libgomp)</td></tr>
+  <tr><td><b>Frecuencia</b></td><td>2,3 GHz fijos, sin turbo<br><span class="muted">registrada cada 2 s: mediana 2300 MHz</span></td></tr>
+  <tr><td><b>Medición</b></td><td>12-oct-2026 · 100 corridas + 20 de calentamiento</td></tr>
+ </table>
+</div>
+<div>
+ <h3>Un hilo por núcleo rápido, sin moverse</h3>
+ <div class="nucleos">
+  <div class="n usa">CPU 0<small>hilo 0</small></div><div class="n usa">CPU 2<small>hilo 1</small></div>
+  <div class="n usa">CPU 4<small>hilo 2</small></div><div class="n usa">CPU 6<small>hilo 3</small></div>
+  <div class="n usa">CPU 8<small>hilo 4</small></div><div class="n libre">CPU 10<small>libre</small></div>
+ </div>
+ <p class="muted" style="font-size:15px; margin-bottom:16px">Núcleos P físicos; su segundo hilo lógico (CPU 1, 3, 5…) y los núcleos E (CPU 12–15) no se usan.</p>
+ <div class="fila"><span class="num">1</span><div><b>Turbo apagado y gobernador fijo</b><br><span class="muted">P = 1 y P = 5 corren a la misma velocidad: sin el sesgo del 11 % del clúster virtual.</span></div></div>
+ <div class="fila"><span class="num">2</span><div><b>Núcleos E y hyperthreading fuera</b><br><span class="muted">Todos los hilos en núcleos iguales y sin compartir núcleo.</span></div></div>
+ <div class="fila"><span class="num">3</span><div><b>Mismo protocolo que MPI</b><br><span class="muted">10 rondas intercaladas, calentamiento, marcas M1–M4, n = 2,1 × 10⁹.</span></div></div>
+ <div class="fila"><span class="num">4</span><div><b>Verificación previa: 4 de 4</b><br><span class="muted">Reparto exacto, área correcta, cada hilo en su núcleo, relojes a 1–2 µs.</span></div></div>
+</div>
+</div></body></html>

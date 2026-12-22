@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="estilo.css">
+<style>
+ .g { display: grid; grid-template-columns: 1.35fr 1fr; gap: 26px; height: 560px; }
+ .paso { display: flex; gap: 14px; margin-bottom: 13px; font-size: 17.5px; }
+ .paso b { color: #1F2933; }
+</style></head><body><div class="g">
+<div>
+<svg viewBox="0 0 640 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Calibri, Arial" font-size="14">
+  <line x1="10" y1="165" x2="120" y2="165" stroke="#14213D" stroke-width="4"/>
+  <line x1="520" y1="165" x2="630" y2="165" stroke="#14213D" stroke-width="4"/>
+  <g stroke="#2A78D6" stroke-width="3" fill="none">
+    <path d="M120 165 C150 165 150 45 180 45 H460 C490 45 490 165 520 165"/>
+    <path d="M120 165 C150 165 150 105 180 105 H460 C490 105 490 165 520 165"/>
+    <line x1="120" y1="165" x2="520" y2="165"/>
+    <path d="M120 165 C150 165 150 225 180 225 H460 C490 225 490 165 520 165"/>
+    <path d="M120 165 C150 165 150 285 180 285 H460 C490 285 490 165 520 165"/>
+  </g>
+  <g fill="#52514E" font-size="13">
+    <text x="190" y="38">hilo 0 · CPU 0 · su parte</text><text x="190" y="98">hilo 1 · CPU 2 · su parte</text>
+    <text x="190" y="158">hilo 2 · CPU 4 · su parte</text><text x="190" y="218">hilo 3 · CPU 6 · su parte</text>
+    <text x="190" y="278">hilo 4 · CPU 8 · su parte</text>
+  </g>
+  <rect x="512" y="30" width="16" height="270" rx="4" fill="#EB6834"/>
+  <text x="508" y="320" fill="#EB6834" font-weight="700" text-anchor="middle">reduction: Σ de 5 parciales</text>
+  <line x1="150" y1="18" x2="150" y2="312" stroke="#8A8983" stroke-dasharray="4 4"/>
+  <line x1="545" y1="18" x2="545" y2="312" stroke="#8A8983" stroke-dasharray="4 4"/>
+  <text x="150" y="14" text-anchor="middle" font-weight="700" fill="#1F2933">M2</text>
+  <text x="545" y="14" text-anchor="middle" font-weight="700" fill="#1F2933">M3</text>
+  <text x="10" y="150" fill="#1F2933" font-weight="700">hilo inicial</text>
+  <text x="10" y="190" fill="#52514E" font-size="13">lee n, crea</text>
+  <text x="10" y="206" fill="#52514E" font-size="13">el pool de hilos</text>
+  <text x="560" y="135" fill="#1F2933" font-weight="700">área y</text>
+  <text x="560" y="152" fill="#1F2933" font-weight="700">error</text>
+</svg>
+<p class="muted" style="font-size:16px; margin-top:4px">El tiempo de cómputo es M3 − M2: el reparto, el cálculo y la suma final. Crear los hilos queda fuera, como <code>MPI_Init</code> en MPI.</p>
+</div>
+<div>
+ <div class="paso"><span class="num">1</span><div><b>Se crean P hilos</b> que comparten la memoria del programa: no hay que enviar datos a nadie.</div></div>
+ <div class="paso"><span class="num">2</span><div><b>Cada hilo calcula su parte</b> según su número <code>t</code>: en bloques, el tramo <code>t</code>; en cíclica, los trapecios <code>t, t+P, t+2P…</code></div></div>
+ <div class="paso"><span class="num">3</span><div><b>Cada hilo suma en una copia privada</b> (<code>reduction</code>): nadie escribe en la variable de otro, así que no hay carreras de datos.</div></div>
+ <div class="paso"><span class="num">4</span><div><b>Una sola sincronización:</b> al final de la región paralela se combinan las P sumas y se compara el área con la primitiva exacta.</div></div>
+</div>
+</div></body></html>
